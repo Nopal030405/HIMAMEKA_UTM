@@ -98,6 +98,23 @@ def init_db():
                     phone TEXT NOT NULL
                 )
             ''')
+            cursor.execute('''
+                CREATE TABLE IF NOT EXISTS hero_slides (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    eyebrow TEXT DEFAULT '',
+                    title TEXT NOT NULL,
+                    highlight TEXT DEFAULT '',
+                    subtitle TEXT DEFAULT '',
+                    image_url TEXT NOT NULL,
+                    sort_order INTEGER DEFAULT 0
+                )
+            ''')
+            cursor.execute('''
+                CREATE TABLE IF NOT EXISTS app_settings (
+                    setting_key TEXT PRIMARY KEY,
+                    setting_value TEXT NOT NULL
+                )
+            ''')
         else:
             # MySQL Tables Schema
             cursor.execute('''
@@ -137,6 +154,23 @@ def init_db():
                     id INT AUTO_INCREMENT PRIMARY KEY,
                     name VARCHAR(255) NOT NULL,
                     phone VARCHAR(50) NOT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+            ''')
+            cursor.execute('''
+                CREATE TABLE IF NOT EXISTS hero_slides (
+                    id INT AUTO_INCREMENT PRIMARY KEY,
+                    eyebrow VARCHAR(150) DEFAULT '',
+                    title VARCHAR(255) NOT NULL,
+                    highlight VARCHAR(255) DEFAULT '',
+                    subtitle TEXT,
+                    image_url VARCHAR(255) NOT NULL,
+                    sort_order INT DEFAULT 0
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+            ''')
+            cursor.execute('''
+                CREATE TABLE IF NOT EXISTS app_settings (
+                    setting_key VARCHAR(100) PRIMARY KEY,
+                    setting_value TEXT NOT NULL
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
             ''')
         
@@ -180,6 +214,53 @@ def init_db():
         ]
         for name, phone in default_contacts:
             query_db("INSERT INTO contacts (name, phone) VALUES (?, ?)", (name, phone), commit=True)
+
+    # Seed default Hero Slides if empty
+    slides = query_db("SELECT id FROM hero_slides")
+    if not slides:
+        default_slides = [
+            (
+                'HIMPUNAN MAHASISWA MEKATRONIKA UTM',
+                'Sistem Administrasi',
+                'Himpunan Terpusat.',
+                'Kelola persuratan organisasi HIMAMEKA dengan lebih mudah, cepat, terstruktur, dan terdokumentasi rapi.',
+                '/static/assets/hero/slide-1.jpg?v=20261210',
+                1
+            ),
+            (
+                'UNIVERSITAS TRUNOJOYO MADURA',
+                'Pengajuan Nomor Surat',
+                'Cepat & Terkontrol.',
+                'Ajukan penomoran surat kepanitiaan maupun internal organisasi secara instan dengan persetujuan Admin.',
+                '/static/assets/hero/slide-2.jpg?v=20261210',
+                2
+            ),
+            (
+                'MEKASUR • HIMAMEKA UTM',
+                'Template Surat Resmi',
+                'Siap Pakai.',
+                'Akses format baku surat tugas, undangan, hingga keterangan sesuai standar administrasi himpunan.',
+                '/static/assets/hero/slide-3.jpg?v=20261210',
+                3
+            )
+        ]
+        for eyebrow, title, highlight, subtitle, image_url, sort_order in default_slides:
+            query_db(
+                "INSERT INTO hero_slides (eyebrow, title, highlight, subtitle, image_url, sort_order) VALUES (?, ?, ?, ?, ?, ?)",
+                (eyebrow, title, highlight, subtitle, image_url, sort_order),
+                commit=True
+            )
+
+def get_setting(key, default=None):
+    row = query_db("SELECT setting_value FROM app_settings WHERE setting_key = ?", (key,), one=True)
+    return row['setting_value'] if row else default
+
+def set_setting(key, value):
+    existing = query_db("SELECT setting_key FROM app_settings WHERE setting_key = ?", (key,), one=True)
+    if existing:
+        query_db("UPDATE app_settings SET setting_value = ? WHERE setting_key = ?", (str(value), key), commit=True)
+    else:
+        query_db("INSERT INTO app_settings (setting_key, setting_value) VALUES (?, ?)", (key, str(value)), commit=True)
 
 if __name__ == '__main__':
     init_db()

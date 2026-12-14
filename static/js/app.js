@@ -5,8 +5,31 @@ let updateViewerNoticeGlobal = () => {};
 let updatePendingBadgeGlobal = () => {};
 let renderPendingTableGlobal = () => {};
 let filterTableGlobal = () => {};
+let openHeroManagerModalGlobal = () => {};
+let openManualLetterModalGlobal = () => {};
 
-window.setRole = (role) => {
+const escapeHtml = (str = '') => String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+window.navigateToSection = (targetId) => {
+    const effectiveTarget = (targetId === 'ambil-nomor' && currentRole === 'admin') ? 'rekap-surat' : targetId;
+    const btn = document.querySelector(`.nav-btn[data-target="${effectiveTarget}"]`);
+    if (btn) btn.click();
+};
+
+window.openHeroManagerModal = () => {
+    openHeroManagerModalGlobal();
+};
+
+window.openManualLetterModal = () => {
+    openManualLetterModalGlobal();
+};
+
+window.setRole = (role, shouldNavigate = true) => {
     currentRole = role;
     localStorage.setItem('userRole', role);
     document.body.className = `role-${role}`;
@@ -18,9 +41,15 @@ window.setRole = (role) => {
     renderPendingTableGlobal();
     updatePendingBadgeGlobal();
 
-    // Switch to ambil nomor section
-    const btnAmbil = document.querySelector('[data-target="ambil-nomor"]');
-    if (btnAmbil) btnAmbil.click();
+    const ambilSection = document.getElementById('ambil-nomor');
+    if (shouldNavigate) {
+        const target = role === 'admin' ? 'rekap-surat' : 'ambil-nomor';
+        const btnTarget = document.querySelector(`.nav-btn[data-target="${target}"]`);
+        if (btnTarget) btnTarget.click();
+    } else if (role === 'admin' && ambilSection && !ambilSection.classList.contains('hidden')) {
+        const btnHome = document.querySelector('.nav-btn[data-target="homescreen"]');
+        if (btnHome) btnHome.click();
+    }
 };
 
 window.showAdminLogin = () => {
@@ -182,6 +211,23 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     updatePendingBadgeGlobal = updatePendingBadge;
 
+    const loadNextNumberInfo = async () => {
+        try {
+            const res = await fetch('/api/letters/next-number');
+            const info = await res.json();
+            const previewEl = document.getElementById('next-number-preview');
+            const minInput = document.getElementById('min-next-number-input');
+            if (previewEl && info.next_number) {
+                previewEl.textContent = `#${String(info.next_number).padStart(3, '0')}`;
+            }
+            if (minInput && info.min_next_letter_number) {
+                minInput.value = info.min_next_letter_number;
+            }
+        } catch (err) {
+            console.error('Gagal memuat info nomor urut berikutnya:', err);
+        }
+    };
+
     // Load Letters from Server
     const loadLetters = async () => {
         try {
@@ -193,6 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
             filterTable();
             renderPendingTable();
             updatePendingBadge();
+            loadNextNumberInfo();
         } catch (err) {
             console.error("Gagal memuat data surat dari server:", err);
         }
@@ -565,7 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         templateData.forEach((tpl) => {
             const div = document.createElement('div');
-            div.className = 'card neo-card bg-cream template-card custom-template';
+            div.className = 'card neo-card bg-white template-card custom-template';
             div.style.position = 'relative';
             
             const dlName = tpl.fileName || 'template';
@@ -711,18 +758,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const link = document.createElement('a');
             link.href = `https://wa.me/${waNumber}`;
             link.target = '_blank';
-            link.className = 'wa-logo-dynamic';
-            link.style.textDecoration = 'none';
-            link.style.color = 'white';
+            link.className = 'footer-avatar-link wa-logo-dynamic';
             
             const img = document.createElement('img');
             img.src = `/static/assets/${index+1}.png`; 
             img.alt = `WA ${contact.name}`;
-            img.style.cssText = 'width: 50px; height: 50px; object-fit: cover; border-radius: 50%; border: 2px solid white; display: block; margin: 0 auto 5px;';
             
             const span = document.createElement('span');
-            span.style.fontSize = '0.9rem';
-            span.style.fontWeight = 'bold';
             span.textContent = contact.name;
             
             link.appendChild(img);
@@ -784,13 +826,637 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnLogout) {
         btnLogout.addEventListener('click', () => {
             if (confirm('Apakah Anda yakin ingin logout dari akun Admin?')) {
-                setRole('viewer');
+                setRole('viewer', false);
                 fetch('/api/logout', { method: 'POST' }).catch(() => {});
             }
         });
     }
 
+    // =========================================
+    // ADMIN: TAMBAH SURAT DI LUAR SISTEM
+    // =========================================
+    const manualLetterModal = document.getElementById('manual-letter-modal');
+    const btnOpenManualLetter = document.getElementById('btn-open-manual-letter');
+    const btnCancelManualLetter = document.getElementById('btn-cancel-manual-letter');
+    const btnCancelManualX = document.getElementById('btn-cancel-manual-x');
+    const formManualLetter = document.getElementById('form-manual-letter');
+    const manualIsKepanitiaanCb = document.getElementById('manual-is-kepanitiaan');
+    const manualKegiatanGroup = document.getElementById('manual-kegiatan-group');
+    const manualNamaKegiatanInput = document.getElementById('manual-nama-kegiatan');
+    const btnSaveManualLetter = document.getElementById('btn-save-manual-letter');
+
+    const closeManualModal = () => {
+        if (manualLetterModal) manualLetterModal.classList.add('hidden');
+    };
+
+    const openManualModalLocal = () => {
+        if (currentRole !== 'admin') {
+            showAdminLogin();
+            return;
+        }
+        if (formManualLetter) formManualLetter.reset();
+        if (manualKegiatanGroup) manualKegiatanGroup.classList.add('hidden');
+        if (manualNamaKegiatanInput) manualNamaKegiatanInput.removeAttribute('required');
+        if (manualLetterModal) manualLetterModal.classList.remove('hidden');
+    };
+    openManualLetterModalGlobal = openManualModalLocal;
+
+    if (btnOpenManualLetter) {
+        btnOpenManualLetter.addEventListener('click', openManualModalLocal);
+    }
+    if (btnCancelManualLetter) {
+        btnCancelManualLetter.addEventListener('click', closeManualModal);
+    }
+    if (btnCancelManualX) {
+        btnCancelManualX.addEventListener('click', closeManualModal);
+    }
+    if (manualIsKepanitiaanCb) {
+        manualIsKepanitiaanCb.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                if (manualKegiatanGroup) manualKegiatanGroup.classList.remove('hidden');
+                if (manualNamaKegiatanInput) manualNamaKegiatanInput.setAttribute('required', 'true');
+            } else {
+                if (manualKegiatanGroup) manualKegiatanGroup.classList.add('hidden');
+                if (manualNamaKegiatanInput) {
+                    manualNamaKegiatanInput.removeAttribute('required');
+                    manualNamaKegiatanInput.value = '';
+                }
+            }
+        });
+    }
+    if (formManualLetter) {
+        formManualLetter.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nomor = document.getElementById('manual-nomor')?.value.trim() || '';
+            const tanggal = document.getElementById('manual-tanggal')?.value || '';
+            const lingkup = document.getElementById('manual-lingkup')?.value || '';
+            const jenis = document.getElementById('manual-jenis')?.value || '';
+            const isKepanitiaan = manualIsKepanitiaanCb ? manualIsKepanitiaanCb.checked : false;
+            const namaKegiatan = manualNamaKegiatanInput ? manualNamaKegiatanInput.value.trim() : '';
+            const tujuan = document.getElementById('manual-tujuan')?.value.trim() || '';
+            const perihal = document.getElementById('manual-perihal')?.value.trim() || '';
+
+            if (btnSaveManualLetter) {
+                btnSaveManualLetter.disabled = true;
+                btnSaveManualLetter.textContent = '⏳ Menyimpan...';
+            }
+
+            try {
+                const res = await fetch('/api/letters', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        isManual: true,
+                        nomor,
+                        tanggal,
+                        lingkup,
+                        jenis,
+                        isKepanitiaan,
+                        namaKegiatan,
+                        tujuan,
+                        perihal
+                    })
+                });
+                const result = await res.json();
+                if (res.status === 401) {
+                    alert(result.message || 'Sesi Admin berakhir. Silakan login ulang.');
+                    setRole('viewer', false);
+                    closeManualModal();
+                    showAdminLogin();
+                    return;
+                }
+                if (result.success) {
+                    closeManualModal();
+                    formManualLetter.reset();
+                    await loadLetters();
+                    navigateToSection('rekap-surat');
+                    const tabSemuaBtn = document.querySelector('.tab-btn[data-tab="tab-semua"]');
+                    if (tabSemuaBtn) tabSemuaBtn.click();
+                    alert(`✅ Surat di luar sistem berhasil dicatat!\n\nNomor: ${result.nomor}`);
+                } else {
+                    alert(result.message || 'Gagal menyimpan surat!');
+                }
+            } catch (err) {
+                console.error('Gagal mencatat surat luar sistem:', err);
+                alert('Terjadi kesalahan jaringan!');
+            } finally {
+                if (btnSaveManualLetter) {
+                    btnSaveManualLetter.disabled = false;
+                    btnSaveManualLetter.textContent = '💾 Simpan ke Rekap Surat';
+                }
+            }
+        });
+    }
+
+    // =========================================
+    // ADMIN: IMPORT EXCEL & ATUR NOMOR URUT
+    // =========================================
+    const btnImportExcel = document.getElementById('btn-import-excel');
+    const importExcelInput = document.getElementById('import-excel-file');
+    const formNextNumber = document.getElementById('form-next-number');
+
+    if (btnImportExcel && importExcelInput) {
+        btnImportExcel.addEventListener('click', () => {
+            if (currentRole !== 'admin') {
+                showAdminLogin();
+                return;
+            }
+            importExcelInput.value = '';
+            importExcelInput.click();
+        });
+
+        importExcelInput.addEventListener('change', async () => {
+            const file = importExcelInput.files && importExcelInput.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+            btnImportExcel.disabled = true;
+            btnImportExcel.textContent = '⏳ Mengimport...';
+
+            try {
+                const res = await fetch('/api/letters/import-excel', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await res.json();
+                if (res.status === 401) {
+                    alert(result.message || 'Sesi Admin berakhir. Silakan login ulang.');
+                    setRole('viewer', false);
+                    showAdminLogin();
+                    return;
+                }
+                if (result.success) {
+                    await loadLetters();
+                    alert(
+                        `✅ Import Excel selesai!\n\n` +
+                        `• Ditambahkan: ${result.inserted} surat\n` +
+                        `• Diperbarui: ${result.updated} surat\n` +
+                        `• Baris kosong dilewati: ${result.skipped}\n` +
+                        `• Nomor urut berikutnya: #${String(result.next_number).padStart(3, '0')}`
+                    );
+                } else {
+                    alert(result.message || 'Gagal mengimport file Excel!');
+                }
+            } catch (err) {
+                console.error('Gagal import Excel:', err);
+                alert('Terjadi kesalahan jaringan saat import Excel!');
+            } finally {
+                btnImportExcel.disabled = false;
+                btnImportExcel.textContent = '⬆️ Import Excel';
+                importExcelInput.value = '';
+            }
+        });
+    }
+
+    if (formNextNumber) {
+        formNextNumber.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const val = document.getElementById('min-next-number-input')?.value;
+            try {
+                const res = await fetch('/api/letters/next-number', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ min_next_letter_number: Number(val) })
+                });
+                const result = await res.json();
+                if (res.status === 401) {
+                    alert(result.message || 'Sesi Admin berakhir. Silakan login ulang.');
+                    setRole('viewer', false);
+                    showAdminLogin();
+                    return;
+                }
+                if (result.success) {
+                    await loadNextNumberInfo();
+                    alert(`✅ Nomor urut otomatis berikutnya diset ke #${String(result.next_number).padStart(3, '0')}`);
+                } else {
+                    alert(result.message || 'Gagal menyimpan pengaturan nomor!');
+                }
+            } catch (err) {
+                console.error('Gagal menyimpan nomor urut awal:', err);
+                alert('Terjadi kesalahan jaringan!');
+            }
+        });
+    }
+
+    // =========================================
+    // HERO CAROUSEL & ADMIN HERO MANAGER
+    // =========================================
+    const heroCarousel = document.getElementById('hero-carousel');
+    const heroTrack = document.getElementById('hero-track');
+    const heroIndicators = document.getElementById('hero-indicators');
+    const heroSlideCopy = document.getElementById('hero-slide-copy');
+    const heroEyebrowText = document.getElementById('hero-eyebrow-text');
+    const heroTitleText = document.getElementById('hero-title-text');
+    const heroSubtitleText = document.getElementById('hero-subtitle-text');
+    const heroCounter = document.getElementById('hero-counter');
+    const heroPrevBtn = document.getElementById('hero-prev-btn');
+    const heroNextBtn = document.getElementById('hero-next-btn');
+
+    const heroManagerModal = document.getElementById('hero-manager-modal');
+    const btnManageHero = document.getElementById('btn-manage-hero');
+    const btnCloseHeroModal = document.getElementById('btn-close-hero-modal');
+    const btnNewHeroSlide = document.getElementById('btn-new-hero-slide');
+    const btnCancelHeroEdit = document.getElementById('btn-cancel-hero-edit');
+    const heroAdminList = document.getElementById('hero-admin-list');
+    const formHeroSlide = document.getElementById('form-hero-slide');
+    const heroFormTitle = document.getElementById('hero-form-title');
+    const heroEditIdInput = document.getElementById('hero-edit-id');
+    const heroEyebrowInput = document.getElementById('hero-eyebrow-input');
+    const heroTitleInput = document.getElementById('hero-title-input');
+    const heroHighlightInput = document.getElementById('hero-highlight-input');
+    const heroSubtitleInput = document.getElementById('hero-subtitle-input');
+    const heroImageInput = document.getElementById('hero-image-input');
+    const heroPreviewWrap = document.getElementById('hero-preview-wrap');
+    const heroPreviewImg = document.getElementById('hero-preview-img');
+    const btnSaveHeroSlide = document.getElementById('btn-save-hero-slide');
+
+    let heroSlides = [];
+    let currentHeroIndex = 0;
+    let heroAutoTimer = null;
+    let heroPaused = false;
+
+    const updateHeroCopy = (slide, animate = true) => {
+        if (!slide) return;
+        const applyText = () => {
+            if (heroEyebrowText) {
+                heroEyebrowText.textContent = slide.eyebrow || 'HIMPUNAN MAHASISWA MEKATRONIKA UTM';
+            }
+            if (heroTitleText) {
+                const titlePart = escapeHtml(slide.title || 'Sistem Administrasi');
+                const highlightPart = slide.highlight ? ` <span class="hero-highlight">${escapeHtml(slide.highlight)}</span>` : '';
+                heroTitleText.innerHTML = `${titlePart}${highlightPart}`;
+            }
+            if (heroSubtitleText) {
+                heroSubtitleText.textContent = slide.subtitle || '';
+            }
+            if (heroCounter) {
+                heroCounter.textContent = `${currentHeroIndex + 1} / ${heroSlides.length}`;
+            }
+        };
+
+        if (animate && heroSlideCopy) {
+            heroSlideCopy.classList.add('is-transitioning');
+            setTimeout(() => {
+                applyText();
+                heroSlideCopy.classList.remove('is-transitioning');
+            }, 160);
+        } else {
+            applyText();
+        }
+    };
+
+    const goToHeroSlide = (index, animateCopy = true) => {
+        if (!heroSlides.length) return;
+        currentHeroIndex = (index + heroSlides.length) % heroSlides.length;
+
+        if (heroTrack) {
+            heroTrack.style.transform = `translateX(-${currentHeroIndex * 100}%)`;
+        }
+        if (heroIndicators) {
+            heroIndicators.querySelectorAll('.hero-indicator').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentHeroIndex);
+                dot.setAttribute('aria-selected', idx === currentHeroIndex ? 'true' : 'false');
+            });
+        }
+        updateHeroCopy(heroSlides[currentHeroIndex], animateCopy);
+    };
+
+    const startHeroAutoSlide = () => {
+        if (heroAutoTimer) clearInterval(heroAutoTimer);
+        heroAutoTimer = setInterval(() => {
+            if (!heroPaused && heroSlides.length > 1) {
+                const homeSection = document.getElementById('homescreen');
+                const modalOpen = heroManagerModal && !heroManagerModal.classList.contains('hidden');
+                if (homeSection && !homeSection.classList.contains('hidden') && !modalOpen) {
+                    goToHeroSlide(currentHeroIndex + 1);
+                }
+            }
+        }, 6500);
+    };
+
+    const renderHeroCarousel = () => {
+        if (!heroTrack || !heroIndicators) return;
+        heroTrack.innerHTML = '';
+        heroIndicators.innerHTML = '';
+
+        if (!heroSlides.length) {
+            heroSlides = [{
+                id: 0,
+                eyebrow: 'HIMPUNAN MAHASISWA MEKATRONIKA UTM',
+                title: 'Sistem Administrasi',
+                highlight: 'Himpunan Terpusat.',
+                subtitle: 'Kelola persuratan organisasi dengan lebih mudah, cepat, dan terpusat.',
+                image_url: '/static/assets/hero/slide-1.jpg'
+            }];
+        }
+
+        if (currentHeroIndex >= heroSlides.length) {
+            currentHeroIndex = 0;
+        }
+
+        heroSlides.forEach((slide, idx) => {
+            const slideEl = document.createElement('div');
+            slideEl.className = 'hero-slide';
+            slideEl.innerHTML = `<img src="${escapeHtml(slide.image_url)}" alt="${escapeHtml(slide.title)}" onerror="this.src='/static/assets/hero/slide-1.jpg'">`;
+            heroTrack.appendChild(slideEl);
+
+            const barBtn = document.createElement('button');
+            barBtn.type = 'button';
+            barBtn.className = `hero-indicator${idx === currentHeroIndex ? ' active' : ''}`;
+            barBtn.setAttribute('aria-label', `Tampilkan slide ${idx + 1}`);
+            barBtn.setAttribute('aria-selected', idx === currentHeroIndex ? 'true' : 'false');
+            barBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToHeroSlide(idx);
+                startHeroAutoSlide();
+            });
+            heroIndicators.appendChild(barBtn);
+        });
+
+        goToHeroSlide(currentHeroIndex, false);
+        startHeroAutoSlide();
+    };
+
+    const resetHeroForm = () => {
+        if (!formHeroSlide) return;
+        formHeroSlide.reset();
+        if (heroEditIdInput) heroEditIdInput.value = '';
+        if (heroFormTitle) heroFormTitle.textContent = '➕ Tambah Slide Baru';
+        if (btnCancelHeroEdit) btnCancelHeroEdit.classList.add('hidden');
+        if (heroPreviewWrap) heroPreviewWrap.classList.add('hidden');
+        if (heroPreviewImg) heroPreviewImg.src = '';
+    };
+
+    const populateHeroEditForm = (slide) => {
+        if (!slide) return;
+        if (heroEditIdInput) heroEditIdInput.value = slide.id;
+        if (heroEyebrowInput) heroEyebrowInput.value = slide.eyebrow || '';
+        if (heroTitleInput) heroTitleInput.value = slide.title || '';
+        if (heroHighlightInput) heroHighlightInput.value = slide.highlight || '';
+        if (heroSubtitleInput) heroSubtitleInput.value = slide.subtitle || '';
+        if (heroImageInput) heroImageInput.value = '';
+        if (heroFormTitle) heroFormTitle.textContent = `✏️ Edit Slide: ${slide.title}`;
+        if (btnCancelHeroEdit) btnCancelHeroEdit.classList.remove('hidden');
+        if (heroPreviewImg && heroPreviewWrap && slide.image_url) {
+            heroPreviewImg.src = slide.image_url;
+            heroPreviewWrap.classList.remove('hidden');
+        }
+    };
+
+    const renderHeroAdminList = () => {
+        if (!heroAdminList) return;
+        heroAdminList.innerHTML = '';
+
+        heroSlides.forEach((slide, idx) => {
+            const item = document.createElement('div');
+            item.className = 'hero-admin-item';
+            item.innerHTML = `
+                <img class="hero-admin-thumb" src="${escapeHtml(slide.image_url)}" alt="${escapeHtml(slide.title)}" onerror="this.src='/static/assets/hero/slide-1.jpg'">
+                <div class="hero-admin-meta">
+                    <span style="font-size:0.74rem; font-weight:700; color:#00539C; text-transform:uppercase;">Slide #${idx + 1} • ${escapeHtml(slide.eyebrow || '-')}</span>
+                    <h5>${escapeHtml(slide.title)} <span style="background:#FFD662; padding:0 4px;">${escapeHtml(slide.highlight || '')}</span></h5>
+                    <p>${escapeHtml(slide.subtitle || '')}</p>
+                </div>
+                <div class="hero-admin-actions">
+                    <button type="button" class="btn btn-cream" data-action="up" ${idx === 0 ? 'disabled' : ''} title="Geser ke atas">⬆️</button>
+                    <button type="button" class="btn btn-cream" data-action="down" ${idx === heroSlides.length - 1 ? 'disabled' : ''} title="Geser ke bawah">⬇️</button>
+                    <button type="button" class="btn btn-blue" data-action="edit">✏️ Edit</button>
+                    <button type="button" class="btn btn-yellow" data-action="delete">🗑️</button>
+                </div>
+            `;
+
+            item.querySelector('[data-action="up"]').addEventListener('click', () => moveHeroSlide(idx, -1));
+            item.querySelector('[data-action="down"]').addEventListener('click', () => moveHeroSlide(idx, 1));
+            item.querySelector('[data-action="edit"]').addEventListener('click', () => populateHeroEditForm(slide));
+            item.querySelector('[data-action="delete"]').addEventListener('click', () => deleteHeroSlide(slide.id));
+
+            heroAdminList.appendChild(item);
+        });
+    };
+
+    const loadHeroSlides = async () => {
+        try {
+            const res = await fetch('/api/hero-slides');
+            heroSlides = await res.json();
+            renderHeroCarousel();
+            renderHeroAdminList();
+        } catch (err) {
+            console.error('Gagal memuat slide hero:', err);
+        }
+    };
+
+    const handleHeroApiUnauthorized = (res, result) => {
+        if (res.status === 401) {
+            alert(result?.message || 'Sesi Admin berakhir. Silakan login ulang.');
+            setRole('viewer', false);
+            if (heroManagerModal) heroManagerModal.classList.add('hidden');
+            showAdminLogin();
+            return true;
+        }
+        return false;
+    };
+
+    const moveHeroSlide = async (idx, delta) => {
+        const targetIdx = idx + delta;
+        if (targetIdx < 0 || targetIdx >= heroSlides.length) return;
+        const ids = heroSlides.map(s => s.id);
+        const [moved] = ids.splice(idx, 1);
+        ids.splice(targetIdx, 0, moved);
+
+        try {
+            const res = await fetch('/api/hero-slides/reorder', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ids })
+            });
+            const result = await res.json();
+            if (handleHeroApiUnauthorized(res, result)) return;
+            if (result.success) {
+                currentHeroIndex = targetIdx;
+                await loadHeroSlides();
+            }
+        } catch (err) {
+            console.error('Gagal mengubah urutan slide:', err);
+        }
+    };
+
+    const deleteHeroSlide = async (slideId) => {
+        if (!confirm('Apakah Anda yakin ingin menghapus slide hero ini?')) return;
+        try {
+            const res = await fetch(`/api/hero-slides/${slideId}`, { method: 'DELETE' });
+            const result = await res.json();
+            if (handleHeroApiUnauthorized(res, result)) return;
+            if (result.success) {
+                if (heroEditIdInput && Number(heroEditIdInput.value) === slideId) {
+                    resetHeroForm();
+                }
+                await loadHeroSlides();
+            } else {
+                alert(result.message || 'Gagal menghapus slide!');
+            }
+        } catch (err) {
+            console.error('Gagal menghapus slide:', err);
+        }
+    };
+
+    const openHeroManagerModalLocal = () => {
+        if (currentRole !== 'admin') {
+            showAdminLogin();
+            return;
+        }
+        resetHeroForm();
+        renderHeroAdminList();
+        if (heroManagerModal) heroManagerModal.classList.remove('hidden');
+    };
+    openHeroManagerModalGlobal = openHeroManagerModalLocal;
+
+    if (btnManageHero) {
+        btnManageHero.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openHeroManagerModalLocal();
+        });
+    }
+    if (btnCloseHeroModal) {
+        btnCloseHeroModal.addEventListener('click', () => {
+            if (heroManagerModal) heroManagerModal.classList.add('hidden');
+        });
+    }
+    if (btnNewHeroSlide) {
+        btnNewHeroSlide.addEventListener('click', () => {
+            resetHeroForm();
+            if (heroTitleInput) heroTitleInput.focus();
+        });
+    }
+    if (btnCancelHeroEdit) {
+        btnCancelHeroEdit.addEventListener('click', resetHeroForm);
+    }
+
+    if (heroImageInput) {
+        heroImageInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (file && heroPreviewImg && heroPreviewWrap) {
+                heroPreviewImg.src = URL.createObjectURL(file);
+                heroPreviewWrap.classList.remove('hidden');
+            }
+        });
+    }
+
+    if (formHeroSlide) {
+        formHeroSlide.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const editId = heroEditIdInput ? heroEditIdInput.value : '';
+            const formData = new FormData();
+            formData.append('eyebrow', heroEyebrowInput ? heroEyebrowInput.value : '');
+            formData.append('title', heroTitleInput ? heroTitleInput.value : '');
+            formData.append('highlight', heroHighlightInput ? heroHighlightInput.value : '');
+            formData.append('subtitle', heroSubtitleInput ? heroSubtitleInput.value : '');
+            if (heroImageInput && heroImageInput.files.length > 0) {
+                formData.append('image', heroImageInput.files[0]);
+            }
+
+            const url = editId ? `/api/hero-slides/${editId}` : '/api/hero-slides';
+            const method = editId ? 'PUT' : 'POST';
+
+            if (btnSaveHeroSlide) {
+                btnSaveHeroSlide.disabled = true;
+                btnSaveHeroSlide.textContent = '⏳ Menyimpan...';
+            }
+
+            try {
+                const res = await fetch(url, { method, body: formData });
+                const result = await res.json();
+                if (handleHeroApiUnauthorized(res, result)) return;
+                if (result.success) {
+                    resetHeroForm();
+                    await loadHeroSlides();
+                } else {
+                    alert(result.message || 'Gagal menyimpan slide!');
+                }
+            } catch (err) {
+                console.error('Gagal menyimpan slide hero:', err);
+                alert('Terjadi kesalahan koneksi saat menyimpan slide!');
+            } finally {
+                if (btnSaveHeroSlide) {
+                    btnSaveHeroSlide.disabled = false;
+                    btnSaveHeroSlide.textContent = '💾 Simpan Slide';
+                }
+            }
+        });
+    }
+
+    // Hero Carousel Click, Arrow, Touch Swipe, Keyboard, Hover Pause
+    if (heroPrevBtn) {
+        heroPrevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goToHeroSlide(currentHeroIndex - 1);
+            startHeroAutoSlide();
+        });
+    }
+    if (heroNextBtn) {
+        heroNextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goToHeroSlide(currentHeroIndex + 1);
+            startHeroAutoSlide();
+        });
+    }
+    if (heroCarousel) {
+        heroCarousel.addEventListener('mouseenter', () => { heroPaused = true; });
+        heroCarousel.addEventListener('mouseleave', () => { heroPaused = false; });
+
+        heroCarousel.addEventListener('click', (e) => {
+            if (e.target.closest('.hero-interactive')) return;
+            goToHeroSlide(currentHeroIndex + 1);
+            startHeroAutoSlide();
+        });
+
+        let touchStartX = 0;
+        heroCarousel.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        heroCarousel.addEventListener('touchend', (e) => {
+            const diffX = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diffX) > 45) {
+                if (diffX < 0) goToHeroSlide(currentHeroIndex + 1);
+                else goToHeroSlide(currentHeroIndex - 1);
+                startHeroAutoSlide();
+            }
+        }, { passive: true });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        const homeSection = document.getElementById('homescreen');
+        if (!homeSection || homeSection.classList.contains('hidden')) return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+        if (heroManagerModal && !heroManagerModal.classList.contains('hidden')) return;
+
+        if (e.key === 'ArrowRight') {
+            goToHeroSlide(currentHeroIndex + 1);
+            startHeroAutoSlide();
+        } else if (e.key === 'ArrowLeft') {
+            goToHeroSlide(currentHeroIndex - 1);
+            startHeroAutoSlide();
+        }
+    });
+
+    // Sync Admin session on load
+    const syncSessionRole = async () => {
+        try {
+            const res = await fetch('/api/session');
+            const data = await res.json();
+            if (currentRole === 'admin' && !data.is_admin) {
+                setRole('viewer', false);
+            } else if (data.is_admin && currentRole !== 'admin') {
+                setRole('admin', false);
+            }
+        } catch (err) {
+            console.error('Gagal memeriksa sesi:', err);
+        }
+    };
+
     // Initial load from Backend APIs
+    syncSessionRole();
+    loadHeroSlides();
     loadLetters();
     loadTemplates();
     loadContacts();

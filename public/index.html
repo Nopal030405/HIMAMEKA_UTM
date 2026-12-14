@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIMAMEKA UTM - Himpunan Mahasiswa Mekatronika</title>
+    <meta name="description" content="Portal Resmi Himpunan Mahasiswa Mekatronika Universitas Trunojoyo Madura (HIMAMEKA UTM) dan Sistem Persuratan MEKASUR.">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css?v=20261214">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+</head>
+
+<body class="role-viewer on-portal-home">
+    <!-- Setup Warning Banner (hanya tampil jika firebaseConfig belum diisi) -->
+    <div id="firebase-config-banner" class="firebase-setup-banner hidden">
+        ⚙️ <strong>Mode Konfigurasi:</strong> Tempelkan <code>firebaseConfig</code> project Anda ke <code>public/static/js/firebase-config.js</code> lalu deploy ke Firebase Hosting.
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <div class="logo nav-logos-group">
+                <a href="/static/assets/logo-utm.png" download="Logo_UTM.png" class="nav-logo-badge" title="Unduh Logo UTM">
+                    <img src="/static/assets/logo-utm.png" alt="Logo UTM">
+                </a>
+                <a href="/static/assets/logo-prodi.png" download="Logo_Prodi_Mekatronika_UTM.png" class="nav-logo-badge nav-logo-wide" title="Unduh Logo Prodi Teknik Mekatronika UTM">
+                    <img src="/static/assets/logo-prodi.png" alt="Logo Prodi Teknik Mekatronika UTM">
+                </a>
+                <a href="/static/assets/logo-himameka.png" download="Logo_HIMAMEKA_UTM.png" class="nav-logo-badge" title="Unduh Logo HIMAMEKA UTM">
+                    <img src="/static/assets/logo-himameka.png" alt="Logo HIMAMEKA UTM">
+                </a>
+            </div>
+            <div class="navbar-right">
+                <ul class="nav-links">
+                    <li><button class="nav-btn active" data-target="homescreen">Beranda</button></li>
+                    <li><button class="nav-btn" data-target="mekasur-home">Mekasure</button></li>
+                </ul>
+                <span id="admin-email-badge" class="admin-email-pill admin-only"></span>
+                <button class="btn btn-yellow admin-only nav-logout-btn" id="btn-logout">🚪 Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-wrapper">
+
+        <!-- ============================== -->
+        <!-- Section: Homescreen           -->
+        <!-- ============================== -->
+        <section id="homescreen" class="section active">
+            <div class="hero-carousel" id="hero-carousel" aria-label="Galeri Banner MEKASUR">
+                <div class="hero-track" id="hero-track"></div>
+                <div class="hero-overlay"></div>
+
+                <button type="button" class="btn btn-yellow hero-admin-manage-btn admin-only hero-interactive" id="btn-manage-hero" title="Edit Gambar & Teks Banner Hero">
+                    🖼️ Kelola Slide Hero
+                </button>
+
+                <div class="hero-foreground">
+                    <div class="hero-slide-copy" id="hero-slide-copy">
+                        <div class="hero-eyebrow">
+                            <span class="hero-eyebrow-dash"></span>
+                            <span id="hero-eyebrow-text">UNIVERSITAS TRUNOJOYO MADURA</span>
+                        </div>
+                        <h2 class="hero-title" id="hero-title-text">
+                            Himpunan Mahasiswa <span class="hero-highlight">Mekatronika.</span>
+                        </h2>
+                        <p class="hero-subtitle" id="hero-subtitle-text">
+                            Wadah aspirasi, pengembangan keilmuan, dan kolaborasi mahasiswa Teknik Mekatronika Universitas Trunojoyo Madura.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="hero-bottom-bar hero-interactive">
+                    <div class="hero-indicators" id="hero-indicators" role="tablist" aria-label="Pilih slide"></div>
+                    <div class="hero-nav-controls">
+                        <button type="button" class="hero-arrow-btn" id="hero-prev-btn" aria-label="Slide sebelumnya" title="Slide sebelumnya">&#10094;</button>
+                        <button type="button" class="hero-arrow-btn" id="hero-next-btn" aria-label="Slide berikutnya" title="Slide berikutnya">&#10095;</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="homescreen-band">
+                <div class="container homescreen-features">
+                    <h3 class="portal-section-heading">Layanan &amp; Menu Utama HIMAMEKA</h3>
+                    <div class="template-grid homescreen-feature-grid">
+                        <div class="card neo-card bg-white portal-menu-card">
+                            <div class="feature-card-icon">📨</div>
+                            <h3>Mekasure (Persuratan)</h3>
+                            <p>Sistem administrasi penomoran, rekapitulasi, dan template surat resmi HIMAMEKA.</p>
+                            <button type="button" class="btn btn-yellow w-100" style="margin-top: 14px;" onclick="navigateToSection('mekasur-home')">Buka Home Mekasure →</button>
+                        </div>
+                        <div class="card neo-card bg-white portal-menu-card portal-menu-placeholder">
+                            <div class="feature-card-icon">🏛️</div>
+                            <h3>Profil &amp; Kepengurusan</h3>
+                            <p>Informasi struktur organisasi, divisi, dan program kerja HIMAMEKA UTM.</p>
+                            <span class="portal-soon-badge">Segera Hadir</span>
+                        </div>
+                        <div class="card neo-card bg-white portal-menu-card portal-menu-placeholder">
+                            <div class="feature-card-icon">📢</div>
+                            <h3>Informasi &amp; Kegiatan</h3>
+                            <p>Pengumuman agenda, dokumentasi kegiatan, dan informasi kemahasiswaan.</p>
+                            <span class="portal-soon-badge">Segera Hadir</span>
+                        </div>
+                    </div>
+
+                    <!-- Kabar Terbaru HIMAMEKA (UTM-style 3-box layout) -->
+                    <div class="kabar-section" id="kabar-section">
+                        <div class="kabar-header-row">
+                            <div>
+                                <div class="kabar-eyebrow"><span class="hero-eyebrow-dash" style="background:var(--primary-blue);"></span> INFORMASI HIMPUNAN</div>
+                                <h2 class="kabar-main-title">Kabar Terbaru HIMAMEKA.</h2>
+                                <p class="kabar-sub-title">Berita, pengumuman, dan kegiatan resmi Himpunan Mahasiswa Mekatronika UTM.</p>
+                            </div>
+                            <button type="button" class="btn btn-yellow admin-only" id="btn-manage-news">📰 Kelola Kabar &amp; Berita</button>
+                        </div>
+
+                        <div class="kabar-grid">
+                            <!-- Kiri: Headlines -->
+                            <div class="kabar-col-left">
+                                <div class="kabar-col-title"><span>📰 Headlines</span><small>SOROTAN UTAMA</small></div>
+                                <div id="news-headline-featured"></div>
+                                <div id="news-headline-subgrid" class="news-subgrid"></div>
+                                <button type="button" class="btn btn-cream" id="btn-all-headlines" style="margin-top:14px; font-size:0.85rem;">Semua headline →</button>
+                            </div>
+
+                            <!-- Kanan: Pengumuman & Kegiatan (scrollable) -->
+                            <div class="kabar-col-right">
+                                <div class="card neo-card bg-white kabar-side-box">
+                                    <div class="kabar-side-head"><span>📣 Pengumuman</span></div>
+                                    <div id="news-pengumuman-list" class="kabar-scroll-list"></div>
+                                </div>
+                                <div class="card neo-card bg-white kabar-side-box">
+                                    <div class="kabar-side-head"><span>📅 Kegiatan</span></div>
+                                    <div id="news-kegiatan-list" class="kabar-scroll-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- Section: Detail Kabar / Berita -->
+        <!-- ============================== -->
+        <section id="news-detail" class="section hidden">
+            <div class="news-detail-hero">
+                <div class="news-detail-hero-inner">
+                    <div class="news-detail-hero-text">
+                        <div class="news-breadcrumb">
+                            <button type="button" class="news-back-link" onclick="navigateToSection('homescreen')">Beranda</button>
+                            <span>/</span>
+                            <span id="news-detail-breadcrumb">Kabar HIMAMEKA</span>
+                        </div>
+                        <div class="hero-eyebrow" style="margin-bottom:10px;">
+                            <span class="hero-eyebrow-dash"></span>
+                            <span id="news-detail-category">BERITA</span>
+                        </div>
+                        <h2 id="news-detail-title" class="news-detail-title">Judul Berita</h2>
+                        <div class="news-detail-meta">
+                            <span id="news-detail-date">📅 -</span>
+                            <span>•</span>
+                            <span>👤 HIMAMEKA UTM</span>
+                        </div>
+                    </div>
+                    <div class="news-detail-hero-media">
+                        <img id="news-detail-image" src="/static/assets/hero/slide-1.jpg?v=20261210" alt="Gambar Utama Berita">
+                    </div>
+                </div>
+            </div>
+
+            <div class="container news-detail-body-grid">
+                <article class="card neo-card bg-white news-detail-article">
+                    <div class="kabar-eyebrow" style="margin-bottom:14px;"><span class="hero-eyebrow-dash" style="background:var(--primary-blue);"></span> BERITA &amp; INFORMASI HIMAMEKA</div>
+                    <div id="news-detail-content" class="news-detail-content"></div>
+                    <div style="margin-top:28px; padding-top:18px; border-top:2px solid #eee;">
+                        <button type="button" class="btn btn-blue" onclick="navigateToSection('homescreen')">← Kembali ke Beranda</button>
+                    </div>
+                </article>
+
+                <aside class="news-detail-sidebar">
+                    <div class="card neo-card bg-white" style="padding:20px; margin-bottom:20px;">
+                        <small style="font-weight:700; color:#666; letter-spacing:1px;">AKSES CEPAT</small>
+                        <h3 style="margin:6px 0 14px;">Informasi HIMAMEKA</h3>
+                        <div style="display:flex; flex-direction:column; gap:8px;">
+                            <button type="button" class="btn btn-cream" style="text-align:left;" onclick="navigateToSection('homescreen')">Beranda Utama →</button>
+                            <button type="button" class="btn btn-cream" style="text-align:left;" onclick="navigateToSection('mekasur-home')">Layanan Mekasure →</button>
+                        </div>
+                    </div>
+                    <div class="card neo-card bg-blue text-cream" style="padding:22px;">
+                        <small style="color:var(--primary-yellow); font-weight:700;">HIMAMEKA UTM</small>
+                        <h3 style="color:var(--white); margin:6px 0 10px;">Unggul. Tangguh. Mandiri.</h3>
+                        <p style="font-size:0.9rem; color:rgba(255,255,255,0.88); margin-bottom:16px;">Berita, karya teknik, dan kolaborasi mahasiswa Mekatronika Universitas Trunojoyo Madura.</p>
+                        <button type="button" class="btn btn-yellow w-100" onclick="navigateToSection('homescreen')">Jelajahi Beranda</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- Section: Home Mekasure         -->
+        <!-- ============================== -->
+        <section id="mekasur-home" class="section container hidden">
+            <div class="card neo-card bg-yellow text-black mekasur-hero-card">
+                <span class="mekasur-badge">SISTEM PERSURATAN ORGANISASI</span>
+                <h2>MEKA<span>SURE</span> — Manajemen Surat HIMAMEKA</h2>
+                <p>Kelola pengambilan nomor surat otomatis, persetujuan Admin, rekapitulasi, dan template surat resmi secara terpusat.</p>
+                <div class="mekasur-hero-actions">
+                    <button type="button" class="btn btn-blue viewer-only" onclick="showAdminLogin()">🔒 Masuk sebagai Admin</button>
+                    <button type="button" class="btn btn-cream viewer-only" onclick="setRole('viewer')">👁️ Ambil Nomor (Viewer)</button>
+                    <button type="button" class="btn btn-cream" onclick="openSuratMasukModal()">📥 Input Surat Masuk</button>
+                    <button type="button" class="btn btn-blue admin-only" onclick="navigateToSection('rekap-surat')">📋 Kelola Rekap Surat</button>
+                </div>
+            </div>
+
+            <div class="template-grid homescreen-feature-grid" style="margin-top: 24px;">
+                <div class="card neo-card bg-white feature-card-link" onclick="navigateToSection('ambil-nomor')">
+                    <div class="feature-card-icon">⚡</div>
+                    <h3>Cepat</h3>
+                    <p>Pembuatan nomor surat otomatis sesuai format baku HIMAMEKA.</p>
+                </div>
+                <div class="card neo-card bg-white feature-card-link" onclick="navigateToSection('rekap-surat')">
+                    <div class="feature-card-icon">🔐</div>
+                    <h3>Terkontrol</h3>
+                    <p>Permintaan Viewer terpantau dengan sistem persetujuan Admin.</p>
+                </div>
+                <div class="card neo-card bg-white feature-card-link" onclick="navigateToSection('template-surat')">
+                    <div class="feature-card-icon">📄</div>
+                    <h3>Lengkap</h3>
+                    <p>Tersedia template surat standar siap unduh dan dikelola.</p>
+                </div>
+            </div>
+
+            <!-- Rekap Tahunan Full-Width Rectangular Card -->
+            <div class="card neo-card bg-white feature-card-link rekap-tahunan-banner" onclick="navigateToSection('rekap-tahunan')">
+                <div class="rekap-tahunan-banner-inner">
+                    <div>
+                        <span style="font-size: 1.5rem; margin-right: 10px;">📅</span>
+                        <strong>REKAP TAHUNAN</strong>
+                        <span class="rekap-tahunan-sub">Arsip &amp; status rekapan surat organisasi per periode (2013 – 2027)</span>
+                    </div>
+                    <span class="btn btn-yellow" style="padding: 8px 16px; font-size: 0.9rem;">Buka Rekap Tahunan →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- Section: Rekap Tahunan         -->
+        <!-- ============================== -->
+        <section id="rekap-tahunan" class="section container hidden">
+            <div class="header-section bg-blue text-cream" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div>
+                    <h2 style="margin:0;">📅 Rekap Tahunan (2013 – 2027)</h2>
+                    <p style="margin-top:6px;">Pilih tahun kepengurusan untuk melihat status, Sekjend &amp; Sekretaris 1, serta arsip surat.</p>
+                </div>
+                <button type="button" class="btn btn-yellow" onclick="navigateToSection('mekasur-home')">← Kembali ke Mekasure</button>
+            </div>
+
+            <div id="years-list-container" class="years-list-container"></div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- Section: Detail Rekap Tahun    -->
+        <!-- ============================== -->
+        <section id="rekap-tahun-detail" class="section container hidden">
+            <div class="header-section bg-yellow text-black" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div>
+                    <h2 id="year-detail-title" style="margin:0;">📅 Rekap Tahun 2026</h2>
+                    <span id="year-detail-status-badge" class="status-badge badge-approved" style="margin-top:8px;">🟢 AKTIF</span>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-cream" onclick="navigateToSection('rekap-tahunan')">← Daftar Tahun</button>
+                    <button type="button" class="btn btn-blue admin-only hidden" id="btn-retire-year">🏁 Pensiunkan Tahun Ini &amp; Mulai Tahun Baru</button>
+                </div>
+            </div>
+
+            <!-- Info Sekjend & Sekretaris 1 -->
+            <div class="card neo-card bg-white" style="padding: 20px; margin-bottom: 22px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+                    <div class="year-officers-grid">
+                        <div>
+                            <small style="font-weight:700; color:#555; text-transform:uppercase;">Sekretaris Jenderal (Sekjend)</small>
+                            <h4 id="year-sekjend-display" style="font-size:1.1rem; margin-top:4px;">-</h4>
+                        </div>
+                        <div>
+                            <small style="font-weight:700; color:#555; text-transform:uppercase;">Sekretaris 1</small>
+                            <h4 id="year-sekretaris1-display" style="font-size:1.1rem; margin-top:4px;">-</h4>
+                        </div>
+                    </div>
+                    <form id="form-year-officers" class="admin-only" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                        <input type="text" id="input-year-sekjend" placeholder="Nama Sekjend" style="padding:8px 10px; border:2px solid black;">
+                        <input type="text" id="input-year-sekretaris1" placeholder="Nama Sekretaris 1" style="padding:8px 10px; border:2px solid black;">
+                        <button type="submit" class="btn btn-blue" style="padding:8px 14px; font-size:0.85rem;">💾 Simpan Pengurus</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Rekap Surat Tahun Terpilih -->
+            <div class="card neo-card bg-white overflow-x" style="margin-bottom: 24px;">
+                <div style="padding: 14px 18px; border-bottom: 3px solid black; background: #f9f9f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <h3 style="margin:0; font-size:1.05rem;">📋 Rekapan Surat Keluar / Masuk</h3>
+                    <span id="year-letters-count" style="font-weight:700; font-size:0.9rem;">0 Surat</span>
+                </div>
+                <table class="neo-table" id="table-year-letters">
+                    <thead>
+                        <tr class="bg-blue text-cream">
+                            <th>No. Surat</th>
+                            <th>Tanggal</th>
+                            <th>Jenis</th>
+                            <th>Kepanitiaan</th>
+                            <th>Tujuan</th>
+                            <th>Perihal</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div id="empty-state-year" class="empty-state hidden">
+                    <p>Belum ada rekapan surat pada tahun ini.</p>
+                </div>
+            </div>
+
+            <!-- Template Surat di Halaman Tahun -->
+            <div class="card neo-card bg-white" style="padding: 20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+                    <h3 style="margin:0; font-size:1.05rem;">📂 Template Surat</h3>
+                    <button type="button" class="btn btn-yellow admin-only" onclick="document.getElementById('template-modal')?.classList.remove('hidden')" style="padding:6px 12px; font-size:0.82rem;">➕ Tambah Template</button>
+                </div>
+                <div class="template-grid" id="year-template-container"></div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- Section: Ambil Nomor Surat    -->
+        <!-- ============================== -->
+        <section id="ambil-nomor" class="section container hidden">
+            <div class="header-section bg-blue text-cream">
+                <h2>Ambil Nomor Surat</h2>
+                <p>Formulir pengambilan nomor urut surat resmi organisasi.</p>
+            </div>
+
+            <div class="card neo-card form-container bg-white">
+                <div id="viewer-notice" class="viewer-notice hidden">
+                    ⚠️ Mode Viewer: Pengajuan nomor surat menunggu persetujuan Admin.
+                </div>
+
+                <form id="form-surat">
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="tanggal">Tanggal Surat</label>
+                            <input type="date" id="tanggal" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lingkup">Lingkup Surat</label>
+                            <select id="lingkup" required>
+                                <option value="" disabled selected>Pilih Lingkup Surat...</option>
+                                <option value="A">Internal (Pengurus/Demisioner)</option>
+                                <option value="B">Eksternal (Ormawa FT)</option>
+                                <option value="C">Pimpinan Fakultas Teknik (Dekan/Wadek/TU FT)</option>
+                                <option value="D">Eksternal Fakultas/Universitas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="jenis">Jenis Surat</label>
+                            <select id="jenis" required>
+                                <option value="" disabled selected>Pilih Jenis Surat...</option>
+                                <option value="SK">Surat Keputusan (SK)</option>
+                                <option value="SU">Surat Undangan (SU)</option>
+                                <option value="SPm">Surat Permohonan (SPm)</option>
+                                <option value="SPb">Surat Pemberitahuan (SPb)</option>
+                                <option value="SPj">Surat Peminjaman (SPj)</option>
+                                <option value="SPn">Surat Pernyataan (SPn)</option>
+                                <option value="SM">Surat Mandat (SM)</option>
+                                <option value="ST">Surat Tugas (ST)</option>
+                                <option value="SKet">Surat Keterangan (SKet)</option>
+                                <option value="SR">Surat Rekomendasi (SR)</option>
+                                <option value="SB">Surat Balasan (SB)</option>
+                            </select>
+                        </div>
+                        <div class="form-group form-checkbox-group">
+                            <input type="checkbox" id="is-kepanitiaan" style="width: 20px; height: 20px;">
+                            <label for="is-kepanitiaan" style="margin-bottom: 0;">Apakah ini surat kepanitiaan?</label>
+                        </div>
+                        <div class="form-group hidden form-span-full" id="kegiatan-group">
+                            <label for="nama-kegiatan">Nama Kegiatan</label>
+                            <input type="text" id="nama-kegiatan" placeholder="Cth: Lomba Robotik">
+                        </div>
+                        <div class="form-group">
+                            <label for="tujuan">Tujuan Surat</label>
+                            <input type="text" id="tujuan" placeholder="Cth: PT. Maju Bersama" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="perihal">Perihal</label>
+                            <input type="text" id="perihal" placeholder="Cth: Undangan Rapat Evaluasi" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-yellow btn-large" id="btn-generate">📨 Kirim Permintaan Nomor Surat</button>
+                </form>
+            </div>
+
+            <div id="result-modal" class="card neo-card result-box bg-yellow hidden">
+                <h3 id="result-title">Nomor Surat Anda:</h3>
+                <h2 id="generated-number" class="highlight-text">---/---/---</h2>
+                <p id="result-message" style="margin-bottom: 20px;">Surat telah otomatis tersimpan di menu <strong>Rekap Surat</strong>.</p>
+                <div style="display: flex; justify-content: center; gap: 10px;">
+                    <button class="btn btn-cream" style="border: 2px solid black;" id="btn-copy-result">📋 Salin</button>
+                    <button class="btn btn-blue" id="btn-close-result">Tutup</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- Section: Rekap Surat          -->
+        <!-- ============================== -->
+        <section id="rekap-surat" class="section container hidden">
+            <div class="header-section bg-yellow text-black">
+                <h2>Rekapitulasi Surat</h2>
+                <p>Daftar seluruh surat yang telah diregistrasi dan disetujui.</p>
+                <div class="admin-only rekap-admin-toolbar">
+                    <button type="button" class="btn btn-blue" id="btn-open-manual-letter">➕ Catat Surat Manual</button>
+                    <button type="button" class="btn btn-cream" id="btn-export-excel">⬇️ Export Excel</button>
+                    <button type="button" class="btn btn-cream" id="btn-import-excel">⬆️ Import Excel</button>
+                    <button type="button" class="btn btn-cream" id="btn-seed-initial-letters">📦 Muat 180 Data Awal</button>
+                    <button type="button" class="btn btn-cream" id="btn-open-admin-users">👥 Admin Google</button>
+                    <input type="file" id="import-excel-file" accept=".xlsx" class="hidden">
+                </div>
+            </div>
+
+            <!-- Admin: Pengaturan Nomor Urut Berikutnya -->
+            <div class="card neo-card bg-white admin-only next-number-bar" style="margin-bottom: 18px; padding: 14px 18px;">
+                <div class="next-number-bar-inner">
+                    <div>
+                        <strong style="font-size: 0.95rem;">🔢 Nomor Urut Otomatis Berikutnya:</strong>
+                        <span id="next-number-preview" class="next-number-pill">#001</span>
+                    </div>
+                    <form id="form-next-number" class="next-number-form">
+                        <label for="min-next-number-input" style="font-size: 0.85rem; font-weight: 700;">Mulai Minimal Dari:</label>
+                        <input type="number" id="min-next-number-input" min="1" value="1" required>
+                        <button type="submit" class="btn btn-blue" style="padding: 8px 14px; font-size: 0.85rem;">💾 Simpan</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="tab-switcher">
+                <button class="tab-btn active" data-tab="tab-semua">📤 Surat Keluar</button>
+                <button class="tab-btn" data-tab="tab-masuk">📥 Surat Masuk</button>
+                <button class="tab-btn" data-tab="tab-pending">
+                    ⏳ Menunggu Persetujuan
+                    <span id="pending-badge" class="badge-count hidden">0</span>
+                </button>
+            </div>
+
+            <div id="tab-semua" class="tab-content">
+                <div class="card neo-card bg-white" style="margin-bottom: 20px; padding: 18px;">
+                    <div class="search-filter-bar">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <input type="text" id="search-input" placeholder="🔍 Cari perihal atau tujuan...">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <select id="filter-jenis">
+                                <option value="">Semua Jenis Surat</option>
+                                <option value="SK">Surat Keputusan (SK)</option>
+                                <option value="SU">Surat Undangan (SU)</option>
+                                <option value="SPm">Surat Permohonan (SPm)</option>
+                                <option value="SPb">Surat Pemberitahuan (SPb)</option>
+                                <option value="SPj">Surat Peminjaman (SPj)</option>
+                                <option value="SPn">Surat Pernyataan (SPn)</option>
+                                <option value="SM">Surat Mandat (SM)</option>
+                                <option value="ST">Surat Tugas (ST)</option>
+                                <option value="SKet">Surat Keterangan (SKet)</option>
+                                <option value="SR">Surat Rekomendasi (SR)</option>
+                                <option value="SB">Surat Balasan (SB)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card neo-card bg-white overflow-x">
+                    <table class="neo-table" id="table-rekap">
+                        <thead>
+                            <tr class="bg-blue text-cream">
+                                <th>No. Surat</th>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Kepanitiaan</th>
+                                <th>Tujuan</th>
+                                <th>Perihal</th>
+                                <th>Status</th>
+                                <th class="admin-only">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div id="empty-state" class="empty-state hidden">
+                        <p>Belum ada data surat yang disetujui.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-masuk" class="tab-content hidden">
+                <div class="card neo-card bg-white" style="margin-bottom: 18px; padding: 14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <span style="font-weight:600; font-size:0.92rem;">Arsip surat masuk resmi organisasi (disetujui Admin).</span>
+                    <button type="button" class="btn btn-blue" id="btn-open-surat-masuk">➕ Input Surat Masuk</button>
+                </div>
+                <div class="card neo-card bg-white overflow-x">
+                    <table class="neo-table" id="table-masuk">
+                        <thead>
+                            <tr class="bg-blue text-cream">
+                                <th>No. Surat</th>
+                                <th>Tanggal</th>
+                                <th>Keperluan</th>
+                                <th>File</th>
+                                <th>Status</th>
+                                <th class="admin-only">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div id="empty-state-masuk" class="empty-state hidden">
+                        <p>Belum ada data surat masuk yang disetujui.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-pending" class="tab-content hidden">
+                <div class="card neo-card bg-white overflow-x">
+                    <table class="neo-table" id="table-pending">
+                        <thead>
+                            <tr class="bg-yellow text-black">
+                                <th>Tanggal</th>
+                                <th>Lingkup</th>
+                                <th>Jenis</th>
+                                <th>Kepanitiaan</th>
+                                <th>Tujuan</th>
+                                <th>Perihal</th>
+                                <th>Status</th>
+                                <th class="admin-only">Aksi Admin</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div id="empty-state-pending" class="empty-state hidden">
+                        <p>Tidak ada permintaan yang sedang menunggu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- Section: Template Surat       -->
+        <!-- ============================== -->
+        <section id="template-surat" class="section container hidden">
+            <div class="header-section bg-blue text-cream">
+                <h2 style="margin:0;">📂 Template Surat</h2>
+                <p style="margin-top:8px;">Klik kartu untuk melihat detail dan mengunduh template resmi HIMAMEKA UTM.</p>
+                <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:15px;">
+                    <button class="btn btn-yellow admin-only" id="btn-tambah-template">➕ Tambah Template</button>
+                    <button class="btn btn-yellow admin-only" id="btn-open-kop-warning">⚠️ Edit Peringatan KOP</button>
+                </div>
+            </div>
+
+            <div class="template-grid" id="template-container"></div>
+        </section>
+
+        <!-- ============================= -->
+        <!-- MODALS                        -->
+        <!-- ============================= -->
+
+        <!-- Modal: Peringatan Format KOP Surat -->
+        <div id="kop-warning-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content" style="max-width: 520px; text-align: left;">
+                <div class="header-section bg-yellow text-black" style="padding: 12px 15px; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 1.5rem;">⚠️</span>
+                        <h3 style="margin: 0; font-size: 1.15rem;">Peringatan Format KOP Surat</h3>
+                    </div>
+                    <button type="button" class="btn btn-yellow" id="btn-close-kop-warning-x" style="padding: 4px 10px; font-size: 0.9rem; font-weight: bold; border: 2px solid black; cursor: pointer;">✕</button>
+                </div>
+
+                <div style="background: #fff; border: 2px solid #000; box-shadow: 3px 3px 0px #000; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+                    <p id="kop-warning-text" style="font-size: 0.95rem; line-height: 1.6; font-weight: 600; color: #111; margin: 0; white-space: pre-wrap;">Sesuaikan KOP suratnya jangan Lupa (apabila surat dari panitia pelaksana maka beri keterangan PANITIA PELAKSANA "APA", jika bukan maka hapus tulisan "PANITIA PELAKSANA" pada KOP nya.</p>
+                </div>
+
+                <div id="kop-warning-admin-editor" class="admin-only" style="margin-bottom: 15px; background: #fffbe6; border: 2px dashed #d48806; padding: 12px; border-radius: 4px;">
+                    <label for="kop-warning-input" style="font-size: 0.85rem; font-weight: 700; display: block; margin-bottom: 6px; color: #593b00;">
+                        ✏️ Edit Isi Peringatan Ini (Khusus Admin):
+                    </label>
+                    <textarea id="kop-warning-input" rows="4" style="width: 100%; box-sizing: border-box; border: 2px solid #000; padding: 10px; font-family: inherit; font-size: 0.88rem; border-radius: 4px; box-shadow: 2px 2px 0px #000;"></textarea>
+                    <div style="margin-top: 8px; display: flex; justify-content: flex-end;">
+                        <button type="button" id="btn-save-kop-warning" class="btn btn-blue" style="font-size: 0.85rem; padding: 8px 14px;">💾 Simpan Perubahan Teks</button>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px;">
+                    <button type="button" class="btn btn-blue" id="btn-close-kop-warning" style="width: 100%; text-align: center; padding: 10px; font-weight: 700; font-size: 0.95rem;">✅ Mengerti &amp; Lanjutkan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal: Tambah Template (Admin) -->
+        <div id="template-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content">
+                <div class="header-section bg-yellow text-black" style="padding: 10px; margin-bottom: 20px;">
+                    <h3 style="margin:0;">Tambah Template</h3>
+                </div>
+                <form id="form-tambah-template">
+                    <div class="form-group">
+                        <label for="template-nama">Nama Template</label>
+                        <input type="text" id="template-nama" required placeholder="Cth: Surat Cuti">
+                    </div>
+                    <div class="form-group">
+                        <label for="template-desc">Deskripsi</label>
+                        <input type="text" id="template-desc" required placeholder="Cth: Format standar untuk pengajuan cuti.">
+                    </div>
+                    <div class="form-group">
+                        <label for="template-file">Upload File Template (≤ 500 KB di Opsi A)</label>
+                        <input type="file" id="template-file" accept=".doc,.docx,.pdf,.rtf,.txt">
+                    </div>
+                    <div class="form-group">
+                        <label for="template-external-url">Atau Link Google Drive / URL (Untuk File Besar)</label>
+                        <input type="url" id="template-external-url" placeholder="https://drive.google.com/...">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-blue" id="btn-save-template" style="flex: 1;">Simpan Template</button>
+                        <button type="button" class="btn btn-yellow" id="btn-cancel-template" style="flex: 1;">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal: Edit Surat (Admin) -->
+        <div id="edit-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content">
+                <div class="header-section bg-yellow text-black" style="padding: 10px; margin-bottom: 20px;">
+                    <h3 style="margin:0;">✏️ Edit Data Surat</h3>
+                </div>
+                <form id="form-edit-surat">
+                    <input type="hidden" id="edit-index">
+                    <div class="form-group">
+                        <label>Nomor Surat (Tidak bisa diubah)</label>
+                        <input type="text" id="edit-nomor" disabled style="background-color: #eee;">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-tanggal">Tanggal Surat</label>
+                        <input type="date" id="edit-tanggal" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-tujuan">Tujuan Surat</label>
+                        <input type="text" id="edit-tujuan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-perihal">Perihal</label>
+                        <input type="text" id="edit-perihal" required>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-blue" style="flex: 1;">Simpan Perubahan</button>
+                        <button type="button" class="btn btn-yellow" id="btn-cancel-edit" style="flex: 1;">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast: Viewer Submit Confirmation -->
+        <div id="submit-toast" class="toast-overlay hidden" onclick="closeToast(event)">
+            <div class="toast-box neo-card" id="toast-box-inner">
+                <div class="toast-icon">📨</div>
+                <h3 style="font-size:1.2rem;margin-bottom:10px;">Permintaan Terkirim!</h3>
+                <p style="margin-bottom:8px;">Nomor surat Anda sedang <strong>menunggu persetujuan Admin</strong>.</p>
+                <div id="toast-detail" style="background:#fff;border:2px solid black;padding:10px;margin:12px 0;font-size:0.88rem;text-align:left;"></div>
+                <p style="font-size:0.82rem;color:#555;margin-bottom:15px;">Cek status di <strong>Rekap Surat → ⏳ Menunggu Persetujuan</strong></p>
+                <button class="btn btn-blue" id="btn-close-toast" style="width:100%;">✅ OK, Mengerti</button>
+            </div>
+        </div>
+
+        <!-- Modal: Login Admin dengan Google -->
+        <div id="admin-login-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content" style="max-width: 440px;">
+                <div class="header-section bg-blue text-cream" style="padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="margin:0;">🔒 Login Admin</h3>
+                    <button type="button" class="btn btn-yellow" id="btn-cancel-login-x" style="padding: 4px 10px; font-size: 0.85rem;">✕</button>
+                </div>
+
+                <p style="font-size: 0.92rem; margin-bottom: 16px; color: #222; font-weight: 600;">
+                    Masuk menggunakan akun Google Admin HIMAMEKA yang sudah terdaftar untuk mengelola sistem.
+                </p>
+
+                <div id="admin-access-error" class="login-error-box hidden" role="alert"></div>
+
+                <button type="button" id="btn-google-login" class="google-login-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/>
+                        <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.3 14.2c-.2-.7-.4-1.5-.4-2.2s.1-1.5.4-2.2V6.7H1.3C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l4-3.1z"/>
+                        <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.7l4 3.1c.9-2.9 3.6-5 6.7-5z"/>
+                    </svg>
+                    <span>Masuk dengan Google</span>
+                </button>
+
+                <p id="admin-login-status" style="font-size: 0.82rem; color: #555; margin-top: 10px; text-align: center;"></p>
+
+                <button type="button" class="btn btn-yellow" id="btn-cancel-login" style="width: 100%; margin-top: 14px;">Batal</button>
+            </div>
+        </div>
+
+        <!-- Modal: Kelola Admin Google (Whitelist Email) -->
+        <div id="admin-users-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content" style="max-width: 520px; text-align: left;">
+                <div class="header-section bg-blue text-cream" style="padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;">
+                    <h3 style="margin: 0; font-size: 1.08rem;">👥 Kelola Akun Google Admin</h3>
+                    <button type="button" class="btn btn-yellow" id="btn-close-admin-users" style="padding: 4px 10px; font-size: 0.85rem;">✕</button>
+                </div>
+                <p style="font-size: 0.86rem; color: #333; margin-bottom: 14px;">
+                    Hanya akun Google di daftar berikut yang diizinkan masuk sebagai Admin.
+                </p>
+                <div id="admin-users-list" class="admin-users-list" style="margin-bottom: 16px;"></div>
+                <form id="form-add-admin-user" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="email" id="new-admin-email" required placeholder="Tambah email Gmail admin..." style="flex: 1; min-width: 200px; padding: 10px; border: 3px solid black;">
+                    <button type="submit" class="btn btn-blue">➕ Tambah</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal: Kelola Banner & Slide Hero (Admin) -->
+        <div id="hero-manager-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content hero-manager-modal-box">
+                <div class="header-section bg-blue text-cream" style="padding: 12px 16px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;">
+                    <h3 style="margin: 0; font-size: 1.15rem;">🖼️ Kelola Banner &amp; Gambar Hero</h3>
+                    <button type="button" class="btn btn-yellow" id="btn-close-hero-modal" style="padding: 4px 10px; font-size: 0.9rem;">✕</button>
+                </div>
+
+                <div style="margin-bottom: 22px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                        <h4 style="margin: 0; text-transform: uppercase;">Daftar Slide Aktif</h4>
+                        <button type="button" class="btn btn-yellow" id="btn-new-hero-slide" style="padding: 6px 12px; font-size: 0.82rem;">➕ Tambah Slide Baru</button>
+                    </div>
+                    <div id="hero-admin-list" class="hero-admin-list"></div>
+                </div>
+
+                <div class="hero-admin-form-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h4 id="hero-form-title" style="margin: 0; text-transform: uppercase;">➕ Tambah Slide Baru</h4>
+                        <button type="button" class="btn btn-cream hidden" id="btn-cancel-hero-edit" style="padding: 4px 10px; font-size: 0.8rem;">Batal Edit</button>
+                    </div>
+                    <form id="form-hero-slide">
+                        <input type="hidden" id="hero-edit-id">
+                        <div class="hero-form-grid">
+                            <div class="form-group">
+                                <label for="hero-eyebrow-input">Tag Atas (Eyebrow)</label>
+                                <input type="text" id="hero-eyebrow-input" placeholder="Cth: HIMPUNAN MAHASISWA MEKATRONIKA UTM">
+                            </div>
+                            <div class="form-group">
+                                <label for="hero-title-input">Judul Utama (Putih) *</label>
+                                <input type="text" id="hero-title-input" required placeholder="Cth: Sistem Administrasi">
+                            </div>
+                            <div class="form-group">
+                                <label for="hero-highlight-input">Teks Sorotan (Kuning)</label>
+                                <input type="text" id="hero-highlight-input" placeholder="Cth: Himpunan Terpusat.">
+                            </div>
+                            <div class="form-group">
+                                <label for="hero-image-input">Upload Foto / Gambar Slide</label>
+                                <input type="file" id="hero-image-input" accept=".png,.jpg,.jpeg,.webp,.gif">
+                                <small id="hero-image-hint" style="display:block; margin-top:4px; color:#444;">Otomatis dikompresi agar hemat kuota gratis Firebase.</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="hero-subtitle-input">Deskripsi / Subjudul</label>
+                            <textarea id="hero-subtitle-input" rows="2" placeholder="Deskripsi singkat yang tampil di bawah judul..."></textarea>
+                        </div>
+                        <div id="hero-preview-wrap" class="hero-preview-wrap hidden">
+                            <span style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Preview Gambar Saat Ini:</span>
+                            <img id="hero-preview-img" src="" alt="Preview Slide">
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 12px;">
+                            <button type="submit" class="btn btn-blue" id="btn-save-hero-slide" style="flex: 1;">💾 Simpan Slide</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal: Input Surat Masuk (Viewer & Admin) -->
+        <div id="surat-masuk-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content" style="max-width: 520px; text-align: left;">
+                <div class="header-section bg-blue text-cream" style="padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;">
+                    <h3 style="margin: 0; font-size: 1.08rem;">📥 Input Surat Masuk</h3>
+                    <button type="button" class="btn btn-yellow" id="btn-cancel-masuk-x" style="padding: 4px 10px; font-size: 0.85rem;">✕</button>
+                </div>
+                <form id="form-surat-masuk">
+                    <div class="form-group">
+                        <label for="masuk-nomor">Nomor Surat *</label>
+                        <input type="text" id="masuk-nomor" required placeholder="Cth: 012/UND/BEM-FT/XII/2026">
+                    </div>
+                    <div class="form-group">
+                        <label for="masuk-keperluan">Keperluan / Perihal *</label>
+                        <input type="text" id="masuk-keperluan" required placeholder="Cth: Undangan Rapat Koordinasi Ormawa">
+                    </div>
+                    <div class="form-group">
+                        <label for="masuk-file">Upload File Surat (PDF/DOC/Gambar ≤ 500 KB)</label>
+                        <input type="file" id="masuk-file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.rtf">
+                    </div>
+                    <div class="form-group">
+                        <label for="masuk-file-url">Atau Link File (Google Drive / URL)</label>
+                        <input type="url" id="masuk-file-url" placeholder="https://drive.google.com/...">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-blue" id="btn-save-surat-masuk" style="flex: 1;">💾 Simpan Surat Masuk</button>
+                        <button type="button" class="btn btn-yellow" id="btn-cancel-masuk" style="flex: 1;">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal: Tambah Surat Di Luar Sistem (Admin) -->
+        <div id="manual-letter-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content" style="max-width: 560px; text-align: left;">
+                <div class="header-section bg-blue text-cream" style="padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;">
+                    <h3 style="margin: 0; font-size: 1.08rem;">➕ Tambah Surat (Di Luar Sistem)</h3>
+                    <button type="button" class="btn btn-yellow" id="btn-cancel-manual-x" style="padding: 4px 10px; font-size: 0.85rem;">✕</button>
+                </div>
+                <p style="font-size: 0.88rem; margin-bottom: 16px; color: #333; font-weight: 600;">
+                    Untuk mencatat surat yang dibuat di luar sistem. Data langsung tersimpan ke Rekap Surat dengan status <strong>Disetujui</strong>.
+                </p>
+                <form id="form-manual-letter">
+                    <div class="form-group">
+                        <label for="manual-nomor">Nomor Surat *</label>
+                        <input type="text" id="manual-nomor" required placeholder="Cth: 001/A/SK/HIMAMEKA/KM-UTM/XII/2026">
+                    </div>
+                    <div class="form-group">
+                        <label for="manual-tanggal">Tanggal Surat *</label>
+                        <input type="date" id="manual-tanggal" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="manual-lingkup">Lingkup Surat *</label>
+                        <select id="manual-lingkup" required>
+                            <option value="" disabled selected>Pilih Lingkup Surat...</option>
+                            <option value="A">Internal (Pengurus/Demisioner)</option>
+                            <option value="B">Eksternal (Ormawa FT)</option>
+                            <option value="C">Pimpinan Fakultas Teknik (Dekan/Wadek/TU FT)</option>
+                            <option value="D">Eksternal Fakultas/Universitas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="manual-jenis">Jenis Surat *</label>
+                        <select id="manual-jenis" required>
+                            <option value="" disabled selected>Pilih Jenis Surat...</option>
+                            <option value="SK">Surat Keputusan (SK)</option>
+                            <option value="SU">Surat Undangan (SU)</option>
+                            <option value="SPm">Surat Permohonan (SPm)</option>
+                            <option value="SPb">Surat Pemberitahuan (SPb)</option>
+                            <option value="SPj">Surat Peminjaman (SPj)</option>
+                            <option value="SPn">Surat Pernyataan (SPn)</option>
+                            <option value="SM">Surat Mandat (SM)</option>
+                            <option value="ST">Surat Tugas (ST)</option>
+                            <option value="SKet">Surat Keterangan (SKet)</option>
+                            <option value="SR">Surat Rekomendasi (SR)</option>
+                            <option value="SB">Surat Balasan (SB)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="manual-is-kepanitiaan" style="width: 20px; height: 20px;">
+                        <label for="manual-is-kepanitiaan" style="margin-bottom: 0;">Apakah ini surat kepanitiaan?</label>
+                    </div>
+                    <div class="form-group hidden" id="manual-kegiatan-group">
+                        <label for="manual-nama-kegiatan">Nama Kegiatan *</label>
+                        <input type="text" id="manual-nama-kegiatan" placeholder="Cth: Lomba Robotik">
+                    </div>
+                    <div class="form-group">
+                        <label for="manual-tujuan">Tujuan Surat *</label>
+                        <input type="text" id="manual-tujuan" required placeholder="Cth: PT. Maju Bersama">
+                    </div>
+                    <div class="form-group">
+                        <label for="manual-perihal">Perihal *</label>
+                        <input type="text" id="manual-perihal" required placeholder="Cth: Undangan Rapat Evaluasi">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-blue" id="btn-save-manual-letter" style="flex: 1;">💾 Simpan ke Rekap Surat</button>
+                        <button type="button" class="btn btn-yellow" id="btn-cancel-manual-letter" style="flex: 1;">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal: Kelola Kabar, Pengumuman & Kegiatan (Admin) -->
+        <div id="news-manager-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content hero-manager-modal-box">
+                <div class="header-section bg-blue text-cream" style="padding: 12px 16px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;">
+                    <h3 style="margin: 0; font-size: 1.12rem;">📰 Kelola Kabar, Pengumuman &amp; Kegiatan</h3>
+                    <button type="button" class="btn btn-yellow" id="btn-close-news-modal" style="padding: 4px 10px; font-size: 0.9rem;">✕</button>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                        <h4 style="margin: 0; text-transform: uppercase;">Daftar Kabar Tersimpan</h4>
+                        <button type="button" class="btn btn-yellow" id="btn-new-news-item" style="padding: 6px 12px; font-size: 0.82rem;">➕ Tambah Kabar Baru</button>
+                    </div>
+                    <div id="news-admin-list" class="hero-admin-list"></div>
+                </div>
+
+                <div class="hero-admin-form-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h4 id="news-form-title" style="margin: 0; text-transform: uppercase;">➕ Tambah Kabar Baru</h4>
+                        <button type="button" class="btn btn-cream hidden" id="btn-cancel-news-edit" style="padding: 4px 10px; font-size: 0.8rem;">Batal Edit</button>
+                    </div>
+                    <form id="form-news-item">
+                        <input type="hidden" id="news-edit-id">
+                        <div class="hero-form-grid">
+                            <div class="form-group">
+                                <label for="news-category-input">Kategori *</label>
+                                <select id="news-category-input" required>
+                                    <option value="headline">Headline / Berita</option>
+                                    <option value="pengumuman">Pengumuman</option>
+                                    <option value="kegiatan">Kegiatan</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="news-date-input">Tanggal *</label>
+                                <input type="date" id="news-date-input" required>
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label for="news-title-input">Judul Kabar * <small id="news-title-counter" style="font-weight:600; color:#555;">(0 / 140 karakter)</small></label>
+                                <input type="text" id="news-title-input" maxlength="140" required placeholder="Cth: HIMAMEKA Gelar Pelatihan Robotika Nasional">
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label for="news-image-input">Upload Gambar Utama</label>
+                                <input type="file" id="news-image-input" accept=".png,.jpg,.jpeg,.webp">
+                                <small id="news-image-hint" style="display:block; margin-top:4px; color:#00539C; font-weight:600;">
+                                    📐 Ukuran ideal: rasio 16:9 (misal 1200×675 px). Gambar otomatis dikompresi agar hemat kuota (&le; 500 KB).
+                                </small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="news-content-input">Isi Berita / Informasi * <small id="news-content-counter" style="font-weight:600; color:#555;">(0 / 4000 karakter)</small></label>
+                            <textarea id="news-content-input" rows="5" maxlength="4000" required placeholder="Tulis isi lengkap berita, pengumuman, atau kegiatan di sini..."></textarea>
+                        </div>
+                        <div id="news-preview-wrap" class="hero-preview-wrap hidden">
+                            <span style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 6px;">Preview Gambar Utama:</span>
+                            <img id="news-preview-img" src="" alt="Preview Kabar">
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 12px;">
+                            <button type="submit" class="btn btn-blue" id="btn-save-news-item" style="flex: 1;">💾 Simpan Kabar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal: Pengaturan Kontak (Admin) -->
+        <div id="contact-settings-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content">
+                <div class="header-section bg-yellow text-black" style="padding: 10px; margin-bottom: 20px;">
+                    <h3 style="margin:0;">⚙️ Pengaturan Bantuan / Keluhan</h3>
+                </div>
+                <form id="form-contact-settings">
+                    <h4 style="margin-bottom: 10px;">Kontak 1</h4>
+                    <div class="form-group">
+                        <label for="contact1-name">Nama</label>
+                        <input type="text" id="contact1-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact1-phone">Nomor WhatsApp</label>
+                        <input type="text" id="contact1-phone" required placeholder="Cth: 082229136632">
+                    </div>
+                    <h4 style="margin-bottom: 10px;">Kontak 2</h4>
+                    <div class="form-group">
+                        <label for="contact2-name">Nama</label>
+                        <input type="text" id="contact2-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact2-phone">Nomor WhatsApp</label>
+                        <input type="text" id="contact2-phone" required placeholder="Cth: 081935135877">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-blue" style="flex: 1;">Simpan</button>
+                        <button type="button" class="btn btn-yellow" id="btn-cancel-contact" style="flex: 1;">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer bg-blue text-cream">
+        <div class="footer-inner">
+            <div class="footer-utm-grid">
+                <!-- Kiri: Logo & Deskripsi HIMAMEKA -->
+                <div class="footer-brand-col">
+                    <div class="footer-brand-head">
+                        <img src="/static/assets/logo-himameka.png" alt="Logo HIMAMEKA UTM" class="footer-hima-logo">
+                        <div>
+                            <h3 class="footer-brand-title">HIMAMEKA UTM</h3>
+                            <span class="footer-brand-tagline">Teknik Mekatronika • UTM</span>
+                        </div>
+                    </div>
+                    <p class="footer-brand-desc">
+                        Himpunan Mahasiswa Mekatronika Universitas Trunojoyo Madura sebagai wadah aspirasi, pengembangan keilmuan, dan layanan administrasi mahasiswa.
+                    </p>
+                </div>
+
+                <!-- Tengah: Jelajahi HIMAMEKA (Placeholder interaktif) -->
+                <div class="footer-nav-col">
+                    <h4 class="footer-col-heading">Jelajahi HIMAMEKA</h4>
+                    <div class="footer-heading-bar"></div>
+                    <ul class="footer-link-list">
+                        <li><button type="button" class="footer-link-btn">Sejarah Himpunan</button></li>
+                        <li><button type="button" class="footer-link-btn">Profil</button></li>
+                        <li><button type="button" class="footer-link-btn">Visi &amp; Misi</button></li>
+                        <li><button type="button" class="footer-link-btn">Pengumuman</button></li>
+                    </ul>
+                </div>
+
+                <!-- Kanan: Hubungi Kami (IG, TikTok, Nopal & Gita) -->
+                <div class="footer-contact-col">
+                    <h4 class="footer-col-heading">Hubungi Kami</h4>
+                    <div class="footer-heading-bar"></div>
+                    <div class="footer-contact-items">
+                        <a href="https://instagram.com/himamekautm_" target="_blank" class="footer-contact-row">
+                            <img src="/static/assets/ig.png" alt="IG Himameka">
+                            <span>IG Himameka</span>
+                        </a>
+                        <a href="https://tiktok.com/@himameka_utm26" target="_blank" class="footer-contact-row">
+                            <img src="/static/assets/tiktok.png" alt="TikTok Himameka">
+                            <span>TikTok Himameka</span>
+                        </a>
+                        <div id="help-contacts-container" class="footer-wa-list"></div>
+                    </div>
+                    <button class="btn btn-yellow admin-only" id="btn-edit-contacts" style="margin-top: 12px; padding: 6px 12px; font-size: 0.78rem;">⚙️ Edit Kontak Admin</button>
+                </div>
+            </div>
+
+            <div class="footer-bottom-strip">
+                <span>© 2026 HIMAMEKA UTM. Hak cipta dilindungi.</span>
+                <div class="footer-bottom-right">
+                    <a href="https://instagram.com/nopalzakka" target="_blank" class="footer-creator-link">Created by <strong>Naufal Zakka</strong></a>
+                    <button type="button" class="footer-top-btn" id="btn-scroll-top" aria-label="Kembali ke atas" title="Kembali ke atas">▲</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/static/js/app.js?v=20261214"></script>
+</body>
+</html>
+

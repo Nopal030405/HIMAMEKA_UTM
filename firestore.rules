@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function userEmailLower() {
+      return request.auth.token.email.lower();
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        userEmailLower() == 'himameka.utmm@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(userEmailLower()))
+      );
+    }
+
+    // Letters: Viewer can read all and submit ONLY pending requests (REQ-*).
+    // Only Admin can approve, reject, add manual/external letters, edit, or delete.
+    match /letters/{letterId} {
+      allow read: if true;
+      allow create: if isAdmin() || (
+        request.resource.data.status == 'pending'
+        && request.resource.data.nomor is string
+        && request.resource.data.nomor.matches('^REQ-.*')
+        && request.resource.data.tanggal is string
+        && request.resource.data.lingkup is string
+        && request.resource.data.jenis is string
+        && request.resource.data.tujuan is string
+        && request.resource.data.perihal is string
+        && request.resource.data.tujuan.size() > 0
+        && request.resource.data.perihal.size() > 0
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    // Hero Slides, Templates, and General Settings: Public read, Admin write.
+    match /hero_slides/{slideId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /templates/{templateId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /years/{yearId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /news/{newsId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Surat Masuk: Viewer can read and submit ONLY pending; Admin can approve/reject/delete.
+    match /incoming_letters/{docId} {
+      allow read: if true;
+      allow create: if isAdmin() || (
+        request.resource.data.status == 'pending'
+        && request.resource.data.nomor is string
+        && request.resource.data.keperluan is string
+        && request.resource.data.nomor.size() > 0
+        && request.resource.data.keperluan.size() > 0
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    // Admin Google Email Whitelist
+    match /admins/{emailId} {
+      allow read: if isSignedIn() && (userEmailLower() == emailId || isAdmin());
+      allow write: if isAdmin();
+    }
+  }
+}
+
