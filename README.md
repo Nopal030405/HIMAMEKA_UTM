@@ -1,59 +1,70 @@
-# MEKASUR - Manajemen Surat Mekatronika
+# HIMAMEKA UTM & MEKASUR
 
-MEKASUR adalah sistem informasi berbasis web statis yang dirancang khusus untuk Himpunan Mahasiswa Mekatronika (HIMAMEKA UTM) guna mengelola administrasi persuratan secara lebih mudah, cepat, dan terpusat. 
+Portal resmi Himpunan Mahasiswa Mekatronika Universitas Trunojoyo Madura (HIMAMEKA UTM) dengan sistem persuratan MEKASUR.
 
-Sistem ini berfokus pada kemudahan penggunaan dan dapat diakses dari berbagai perangkat (desktop & mobile) berkat desain antarmukanya yang mengadaptasi gaya *Neo Brutalism*.
+Website aktif:
+
+- https://himameka.web.app
+
+## Tentang Proyek
+
+Proyek ini merupakan aplikasi web berbasis Firebase Hosting dan Cloud Firestore. Portal menampilkan profil organisasi, arsip, kabar, layanan persuratan, serta statistik interaksi pengunjung.
 
 ## Fitur Utama
 
-- **Pengambilan Nomor Surat Otomatis:** Menghasilkan nomor surat (format baku HIMAMEKA) secara instan berdasarkan tanggal, lingkup surat, jenis surat, dan tujuan kepanitiaan.
-- **Manajemen Rekap Surat (Admin):** Daftar lengkap seluruh surat yang pernah dibuat, lengkap dengan fitur pencarian, filter, edit, dan hapus. Data tersimpan di penyimpanan lokal (*Local Storage*).
-- **Manajemen Template:** Menyediakan template format baku surat organisasi. Terdapat fitur untuk Admin menambah template (mengunggah file lokal) dan menghapusnya, sementara penonton (*Viewer*) hanya dapat mengunduh.
-- **Sistem Role (Admin & Viewer):** Akses dibatasi berdasarkan peran pengguna (memerlukan kata sandi untuk Admin).
-- **Sistem Penyimpanan Cepat:** Sepenuhnya berjalan di sisi klien (Client-side) menggunakan Web Local Storage, sehingga lebih cepat dan responsif tanpa bergantung pada *database* atau koneksi backend yang lambat.
+- Portal homepage HIMAMEKA UTM dengan hero carousel dan kabar terbaru.
+- Profil kepengurusan, arsip organisasi, dan menu layanan.
+- Sistem persuratan MEKASUR untuk penomoran, rekapitulasi, approval, dan template surat.
+- Login Admin Google dengan daftar admin yang dikelola melalui Firestore.
+- Statistik kunjungan harian dan per jam.
+- Grafik kunjungan responsif dengan pilihan `Hari ini` atau `Seluruh kunjungan`.
+- Tombol suka homepage beserta jumlah suka.
+- Form ulasan pengunjung yang tampil langsung di homepage.
+- Area ulasan dengan scroll otomatis dan manual.
+- Menu Admin untuk export statistik/ulasan ke CSV serta menghapus ulasan yang tidak pantas.
+- Firestore Rules untuk membatasi akses publik dan Admin.
 
-## Struktur Folder
+## Struktur Utama
+
 ```text
-/HimaSur
-│
-├── index.html           # Halaman utama aplikasi
-├── css/
-│   └── style.css        # File CSS dengan desain Neo Brutalism
-├── js/
-│   └── app.js           # Logika aplikasi dan penyimpanan lokal
-├── templates/           # Berisi file-file template default (.rtf)
-└── assets/              # Logo, ikon, gambar kontak
+public/
+├── index.html
+└── static/
+    ├── css/style.css
+    ├── js/app.js
+    ├── js/firebase-config.js
+    └── assets/
+firebase.json
+firestore.rules
+firestore.indexes.json
+DEPLOY_FIREBASE.md
 ```
 
-## Prasyarat & Instalasi Lokal
+## Teknologi
 
-Karena ini adalah web statis, Anda tidak perlu menginstal environment khusus (seperti Node.js atau Python). 
+- Firebase Hosting
+- Cloud Firestore
+- Firebase Authentication Google
+- HTML, CSS, dan JavaScript ES Modules
 
-1. *Clone* atau unduh repository ini:
-   ```bash
-   git clone https://github.com/username/mekasur.git
-   ```
-2. Buka folder proyek tersebut.
-3. Cukup klik ganda (double-click) pada file `index.html` untuk membukanya di browser, atau gunakan ekstensi *Live Server* pada VS Code.
+## Deployment
 
-## Petunjuk Deployment (PythonAnywhere)
+Konfigurasi hosting dan Firestore tersedia pada `firebase.json`. Panduan lengkap deployment tersedia di:
 
-Aplikasi ini dapat di-deploy secara gratis di platform seperti PythonAnywhere. Berikut langkah-langkahnya:
+- [DEPLOY_FIREBASE.md](DEPLOY_FIREBASE.md)
 
-1. Buat akun atau masuk ke [PythonAnywhere](https://www.pythonanywhere.com/).
-2. Buka tab **Web** lalu klik **Add a new web app**.
-3. Lewati tahap upgrade, pilih **Manual configuration** (jangan pilih framework seperti Flask atau Django).
-4. Pilih versi Python (versi apa pun tidak masalah karena kita hanya menampung file statis).
-5. Masuk ke tab **Files** dan buka *directory* web app Anda (misalnya: `/home/username/mysite`).
-6. Unggah semua file dari repository ini (`index.html`, folder `css`, `js`, `templates`, `assets`) ke dalam folder tersebut.
-7. Kembali ke tab **Web**, gulir ke bawah menuju bagian **Static files**.
-8. Tambahkan konfigurasi static files berikut:
-   - **URL:** `/`
-   - **Directory:** `/home/username/mysite` (sesuaikan dengan direktori tempat Anda mengunggah `index.html`).
-9. Klik tombol **Reload** di bagian atas halaman Web.
-10. Web Anda kini dapat diakses secara publik melalui `http://username.pythonanywhere.com`.
+Perintah deploy:
 
-## Kredit & Kontak
+```bash
+firebase deploy --only hosting,firestore:rules
+```
 
-**Dikembangkan oleh:** Naufal Zakka (untuk HIMAMEKA UTM).
-**Dukungan Bantuan (Admin):** Tersedia pada menu footer (WhatsApp Contact).
+## Pengembangan Lokal
+
+1. Clone repository.
+2. Jalankan aplikasi melalui Live Server atau static server pada folder `public`.
+3. Pastikan konfigurasi Firebase pada `public/static/js/firebase-config.js` sudah sesuai.
+
+## Kredit
+
+Dikembangkan untuk HIMAMEKA UTM oleh Naufal Zakka.

@@ -7,7 +7,8 @@
     <title>HIMAMEKA UTM - Himpunan Mahasiswa Mekatronika</title>
     <meta name="description" content="Portal Resmi Himpunan Mahasiswa Mekatronika Universitas Trunojoyo Madura (HIMAMEKA UTM) dan Sistem Persuratan MEKASUR.">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/css/style.css?v=20261214">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css?v=20261246">
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
 </head>
 
@@ -19,6 +20,9 @@
 
     <nav class="navbar">
         <div class="navbar-inner">
+            <button type="button" class="super-admin-menu-btn" id="btn-open-super-admin" aria-label="Buka menu super admin" title="Menu Super Admin">
+                <span></span><span></span><span></span>
+            </button>
             <div class="logo nav-logos-group">
                 <a href="/static/assets/logo-utm.png" download="Logo_UTM.png" class="nav-logo-badge" title="Unduh Logo UTM">
                     <img src="/static/assets/logo-utm.png" alt="Logo UTM">
@@ -41,6 +45,38 @@
         </div>
     </nav>
 
+    <div id="super-admin-overlay" class="super-admin-overlay hidden"></div>
+    <aside id="super-admin-drawer" class="super-admin-drawer" aria-label="Menu Super Admin">
+        <div class="super-admin-drawer-header">
+            <div>
+                <span>SUPER ADMIN</span>
+                <strong>HIMAMEKA UTM</strong>
+            </div>
+            <button type="button" id="btn-close-super-admin" aria-label="Tutup menu super admin">✕</button>
+        </div>
+        <div class="super-admin-shortcuts">
+            <span class="super-admin-section-label">Shortcut Halaman</span>
+            <button type="button" data-drawer-target="homescreen"><span class="material-symbols-outlined">home</span><span>Beranda</span></button>
+            <button type="button" data-drawer-target="mekasur-home"><span class="material-symbols-outlined">description</span><span>Mekasure</span></button>
+            <button type="button" data-drawer-target="profile-page"><span class="material-symbols-outlined">account_balance</span><span>Profil</span></button>
+            <button type="button" data-drawer-target="archive-page"><span class="material-symbols-outlined">inventory_2</span><span>Arsip</span></button>
+            <button type="button" data-drawer-target="kabar"><span class="material-symbols-outlined">campaign</span><span>Kabar</span></button>
+        </div>
+        <div class="super-admin-bottom">
+            <span class="super-admin-section-label">Akses Admin</span>
+            <div id="super-admin-user-info" class="super-admin-user-info hidden">
+                <span>Masuk sebagai</span>
+                <strong id="super-admin-email"></strong>
+            </div>
+            <button type="button" class="super-admin-action viewer-only" id="btn-super-admin-login"><span class="material-symbols-outlined">admin_panel_settings</span> Login Admin</button>
+            <button type="button" class="super-admin-action admin-only" id="btn-super-admin-settings"><span class="material-symbols-outlined">settings</span> Pengaturan Nomor Surat</button>
+            <button type="button" class="super-admin-action admin-only" id="btn-super-admin-users"><span class="material-symbols-outlined">group_add</span> Kelola Admin Google</button>
+            <button type="button" class="super-admin-action admin-only" id="btn-super-admin-export"><span class="material-symbols-outlined">download</span> Export Statistik &amp; Ulasan</button>
+            <button type="button" class="super-admin-action admin-only" id="btn-super-admin-suggestions"><span class="material-symbols-outlined">reviews</span> Kelola Ulasan Pengunjung</button>
+            <button type="button" class="super-admin-action admin-only" id="btn-super-admin-logout"><span class="material-symbols-outlined">logout</span> Logout Admin</button>
+        </div>
+    </aside>
+
     <main class="main-wrapper">
 
         <!-- ============================== -->
@@ -58,8 +94,7 @@
                 <div class="hero-foreground">
                     <div class="hero-slide-copy" id="hero-slide-copy">
                         <div class="hero-eyebrow">
-                            <span class="hero-eyebrow-dash"></span>
-                            <span id="hero-eyebrow-text">UNIVERSITAS TRUNOJOYO MADURA</span>
+                            <span id="hero-eyebrow-text">HIMPUNAN MAHASISWA MEKATRONIKA UTM</span>
                         </div>
                         <h2 class="hero-title" id="hero-title-text">
                             Himpunan Mahasiswa <span class="hero-highlight">Mekatronika.</span>
@@ -87,20 +122,20 @@
                             <div class="feature-card-icon">📨</div>
                             <h3>Mekasure (Persuratan)</h3>
                             <p>Sistem administrasi penomoran, rekapitulasi, dan template surat resmi HIMAMEKA.</p>
-                            <button type="button" class="btn btn-yellow w-100" style="margin-top: 14px;" onclick="navigateToSection('mekasur-home')">Buka Home Mekasure →</button>
+                            <button type="button" class="btn btn-yellow w-100" onclick="navigateToSection('mekasur-home')">Buka Home Mekasure</button>
                         </div>
-                        <div class="card neo-card bg-white portal-menu-card portal-menu-placeholder">
-                            <div class="feature-card-icon">🏛️</div>
+                        <button type="button" class="card neo-card bg-white portal-menu-card portal-menu-active" onclick="navigateToSection('profile-page')">
+                            <div class="feature-card-icon"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span></div>
                             <h3>Profil &amp; Kepengurusan</h3>
                             <p>Informasi struktur organisasi, divisi, dan program kerja HIMAMEKA UTM.</p>
-                            <span class="portal-soon-badge">Segera Hadir</span>
-                        </div>
-                        <div class="card neo-card bg-white portal-menu-card portal-menu-placeholder">
-                            <div class="feature-card-icon">📢</div>
-                            <h3>Informasi &amp; Kegiatan</h3>
-                            <p>Pengumuman agenda, dokumentasi kegiatan, dan informasi kemahasiswaan.</p>
-                            <span class="portal-soon-badge">Segera Hadir</span>
-                        </div>
+                            <span class="btn btn-yellow portal-action-badge">Lihat Profil</span>
+                        </button>
+                        <button type="button" class="card neo-card bg-white portal-menu-card portal-menu-active" onclick="navigateToSection('archive-page')">
+                            <div class="feature-card-icon"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span></div>
+                            <h3>Arsip HIMAMEKA</h3>
+                            <p>Akses arsip tahunan nomor surat, file organisasi, dan dokumentasi HIMAMEKA.</p>
+                            <span class="btn btn-yellow portal-action-badge">Buka Arsip</span>
+                        </button>
                     </div>
 
                     <!-- Kabar Terbaru HIMAMEKA (UTM-style 3-box layout) -->
@@ -133,10 +168,212 @@
                                     <div class="kabar-side-head"><span>📅 Kegiatan</span></div>
                                     <div id="news-kegiatan-list" class="kabar-scroll-list"></div>
                                 </div>
+
                             </div>
                         </div>
                     </div>
+
+                    <!-- Statistik, Suka & Ulasan Pengunjung -->
+                    <section class="community-section" id="homepage-community" aria-labelledby="community-heading">
+                        <div class="community-header">
+                            <div>
+                                <span class="community-eyebrow">KETERLIBATAN PENGUNJUNG</span>
+                                <h2 id="community-heading">Statistik Pengunjung.</h2>
+                                <p>Pantau kunjungan homepage, berikan suka, dan bagikan ulasan untuk pengembangan HIMAMEKA UTM.</p>
+                            </div>
+                        </div>
+
+                        <div class="card neo-card bg-white visitor-chart-card">
+                            <div class="visitor-chart-heading">
+                                <div>
+                                    <h3 id="visitor-chart-title">Grafik Kunjungan Harian</h3>
+                                    <p id="visitor-chart-description">Riwayat seluruh kunjungan harian.</p>
+                                </div>
+                            </div>
+
+                            <div class="visitor-summary-row" aria-label="Ringkasan dan pilihan periode statistik kunjungan">
+                                <div class="visitor-stat visitor-total-stat" aria-live="polite">
+                                    <strong id="visitor-total">0</strong>
+                                    <span id="visitor-total-label">Seluruh kunjungan</span>
+                                </div>
+                                <div class="visitor-period-controls">
+                                    <button type="button" class="visitor-period-button" data-visitor-period="today" aria-pressed="false">Hari ini</button>
+                                    <button type="button" class="visitor-period-button active" data-visitor-period="all" aria-pressed="true">Seluruh kunjungan</button>
+                                </div>
+                            </div>
+
+                            <div class="visitor-chart-wrap" id="visitor-history-list" aria-label="Grafik seluruh kunjungan harian"></div>
+                        </div>
+
+                        <div class="community-actions" aria-label="Tindakan pengunjung">
+                            <button type="button" class="community-action-btn homepage-like-btn" id="homepage-like-btn" aria-pressed="false">
+                                <span aria-hidden="true">♡</span>
+                                <span id="homepage-like-label">Suka</span>
+                                <strong id="homepage-like-count">0</strong>
+                            </button>
+                            <button type="button" class="community-action-btn" id="btn-open-suggestion-modal">
+                                <span aria-hidden="true">💬</span>
+                                <span>Ulasan</span>
+                            </button>
+                        </div>
+
+                        <div class="suggestions-panel">
+                            <div class="suggestions-panel-heading">
+                                <div>
+                                    <h3>Ulasan Pengunjung</h3>
+                                    <p>Geser untuk membaca ulasan lainnya.</p>
+                                </div>
+                            </div>
+                            <div class="suggestions-list" id="homepage-suggestions-list" aria-live="polite"></div>
+                        </div>
+                    </section>
                 </div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- Section: Profil & Kepengurusan -->
+        <!-- ============================== -->
+        <section id="profile-page" class="section hidden profile-page-section">
+            <div class="profile-page-hero">
+                <div class="container profile-page-hero-inner">
+                    <button type="button" class="profile-back-btn" onclick="navigateToSection('homescreen')">
+                        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                        Kembali ke Beranda
+                    </button>
+                    <div class="profile-hero-copy">
+                        <span class="profile-hero-eyebrow">HIMAMEKA UTM</span>
+                        <h1>Profil &amp; Kepengurusan</h1>
+                        <p>Kenali struktur organisasi, ruang lingkup kerja, dan fokus setiap divisi HIMAMEKA UTM.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container profile-content">
+                <div class="profile-section-heading">
+                    <div>
+                        <span class="profile-kicker">STRUKTUR ORGANISASI</span>
+                        <h2>Divisi HIMAMEKA</h2>
+                    </div>
+                    <div class="profile-carousel-controls">
+                        <button type="button" class="btn btn-yellow admin-only" id="btn-manage-profile-images" style="padding: 8px 12px; font-size: 0.78rem;">🖼️ Kelola Gambar Divisi</button>
+                        <button type="button" class="profile-arrow-btn" id="profile-prev-btn" aria-label="Divisi sebelumnya" title="Divisi sebelumnya">
+                            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                        </button>
+                        <button type="button" class="profile-arrow-btn" id="profile-next-btn" aria-label="Divisi berikutnya" title="Divisi berikutnya">
+                            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-card-scroller" id="profile-card-scroller" aria-label="Daftar divisi HIMAMEKA">
+                    <button type="button" class="profile-division-card active" data-profile-index="0" data-profile-title="BPH" data-profile-description="Badan Pengurus Harian mengoordinasikan jalannya organisasi, menyelaraskan program setiap divisi, serta memastikan keputusan dan administrasi kepengurusan berjalan tertib.">
+                        <img src="/static/assets/hero/slide-1.jpg?v=20261210" alt="BPH HIMAMEKA">
+                        <span class="profile-card-overlay"><strong>BPH</strong><small>Badan Pengurus Harian</small></span>
+                    </button>
+                    <button type="button" class="profile-division-card" data-profile-index="1" data-profile-title="POSDM" data-profile-description="Pengembangan Sumber Daya Mahasiswa membina anggota melalui pelatihan, kaderisasi, evaluasi, serta kegiatan yang meningkatkan kapasitas kepemimpinan dan kebersamaan.">
+                        <img src="/static/assets/hero/slide-1.jpg?v=20261210" alt="POSDM HIMAMEKA">
+                        <span class="profile-card-overlay"><strong>POSDM</strong><small>Pengembangan SDM</small></span>
+                    </button>
+                    <button type="button" class="profile-division-card" data-profile-index="2" data-profile-title="HUMKOM" data-profile-description="Hubungan Masyarakat dan Komunikasi mengelola informasi publik, dokumentasi, media sosial, serta hubungan komunikasi HIMAMEKA dengan mahasiswa dan pihak eksternal.">
+                        <img src="/static/assets/hero/slide-1.jpg?v=20261210" alt="HUMKOM HIMAMEKA">
+                        <span class="profile-card-overlay"><strong>HUMKOM</strong><small>Hubungan &amp; Komunikasi</small></span>
+                    </button>
+                    <button type="button" class="profile-division-card" data-profile-index="3" data-profile-title="AKADEMIK" data-profile-description="Divisi Akademik mengembangkan kegiatan keilmuan, diskusi, pembelajaran, dan pendampingan yang mendukung pemahaman mahasiswa pada bidang teknik mekatronika.">
+                        <img src="/static/assets/hero/slide-1.jpg?v=20261210" alt="AKADEMIK HIMAMEKA">
+                        <span class="profile-card-overlay"><strong>AKADEMIK</strong><small>Pengembangan Keilmuan</small></span>
+                    </button>
+                    <button type="button" class="profile-division-card" data-profile-index="4" data-profile-title="ROBOTIKA" data-profile-description="Divisi Robotika menyiapkan pelatihan, riset, proyek, dan kompetisi robotika untuk mengasah kemampuan mekanika, elektronika, kendali, dan pemrograman.">
+                        <img src="/static/assets/hero/slide-1.jpg?v=20261210" alt="ROBOTIKA HIMAMEKA">
+                        <span class="profile-card-overlay"><strong>ROBOTIKA</strong><small>Riset &amp; Teknologi</small></span>
+                    </button>
+                    <button type="button" class="profile-division-card" data-profile-index="5" data-profile-title="KEWIRAUSAHAAN" data-profile-description="Divisi Kewirausahaan mengembangkan kreativitas bisnis, inovasi produk, serta program pendanaan dan kolaborasi untuk membangun kemandirian organisasi.">
+                        <img src="/static/assets/hero/slide-1.jpg?v=20261210" alt="KEWIRAUSAHAAN HIMAMEKA">
+                        <span class="profile-card-overlay"><strong>KEWIRAUSAHAAN</strong><small>Inovasi &amp; Bisnis</small></span>
+                    </button>
+                </div>
+
+                <article class="profile-detail-panel" id="profile-detail-panel">
+                    <div class="profile-detail-icon"><span class="material-symbols-outlined" aria-hidden="true">corporate_fare</span></div>
+                    <div>
+                        <span class="profile-detail-label">DIVISI TERPILIH</span>
+                        <h3 id="profile-detail-title">BPH</h3>
+                        <p id="profile-detail-description">Badan Pengurus Harian mengoordinasikan jalannya organisasi, menyelaraskan program setiap divisi, serta memastikan keputusan dan administrasi kepengurusan berjalan tertib.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- Section: Arsip Tahunan         -->
+        <!-- ============================== -->
+        <section id="archive-page" class="section hidden archive-page-section">
+            <div class="archive-page-hero">
+                <div class="container archive-page-hero-inner">
+                    <button type="button" class="archive-back-btn" onclick="navigateToSection('homescreen')">
+                        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                        Kembali ke Beranda
+                    </button>
+                    <div class="archive-hero-copy">
+                        <span class="archive-hero-eyebrow">ARSIP ORGANISASI</span>
+                        <h1>Arsip Periode HIMAMEKA</h1>
+                        <p>Pusat dokumentasi nomor surat, berkas organisasi, dan foto kegiatan dari setiap periode kepengurusan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container archive-content">
+                <div class="archive-section-heading">
+                    <div>
+                        <span class="archive-kicker">DOKUMENTASI TAHUNAN</span>
+                        <h2>Pilih Periode Arsip</h2>
+                    </div>
+                    <button type="button" class="btn btn-yellow admin-only" id="btn-manage-archive">Kelola Arsip</button>
+                </div>
+                <div id="archive-year-grid" class="archive-year-grid"></div>
+            </div>
+        </section>
+
+        <!-- ============================== -->
+        <!-- Section: Detail Arsip Tahun    -->
+        <!-- ============================== -->
+        <section id="archive-detail" class="section hidden archive-detail-section">
+            <div class="archive-detail-hero">
+                <div class="container archive-detail-hero-inner">
+                    <button type="button" class="archive-back-btn" onclick="navigateToSection('archive-page')">
+                        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                        Daftar Arsip
+                    </button>
+                    <div>
+                        <span class="archive-hero-eyebrow">ARSIP TAHUNAN</span>
+                        <h1 id="archive-detail-title">Arsip 2026</h1>
+                        <p id="archive-detail-description">Dokumentasi organisasi periode 2026.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container archive-detail-content">
+                <div class="archive-stats-grid">
+                    <div class="archive-stat-card"><strong id="archive-stat-letters">0</strong><span>Nomor Surat</span></div>
+                    <div class="archive-stat-card"><strong id="archive-stat-files">0</strong><span>File Arsip</span></div>
+                    <div class="archive-stat-card"><strong id="archive-stat-photos">0</strong><span>Foto Dokumentasi</span></div>
+                </div>
+
+                <div class="archive-detail-grid">
+                    <article class="archive-panel">
+                        <div class="archive-panel-heading"><span class="material-symbols-outlined" aria-hidden="true">numbers</span><h2>Nomor Surat yang Digunakan</h2></div>
+                        <div id="archive-letter-list" class="archive-letter-list"></div>
+                    </article>
+                    <article class="archive-panel">
+                        <div class="archive-panel-heading"><span class="material-symbols-outlined" aria-hidden="true">folder_open</span><h2>File &amp; Dokumen</h2></div>
+                        <div id="archive-file-list" class="archive-file-list"></div>
+                    </article>
+                </div>
+
+                <article class="archive-panel archive-photo-panel">
+                    <div class="archive-panel-heading"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span><h2>Dokumentasi Foto</h2></div>
+                    <div id="archive-photo-grid" class="archive-photo-grid"></div>
+                </article>
             </div>
         </section>
 
@@ -206,40 +443,28 @@
                 <h2>MEKA<span>SURE</span> — Manajemen Surat HIMAMEKA</h2>
                 <p>Kelola pengambilan nomor surat otomatis, persetujuan Admin, rekapitulasi, dan template surat resmi secara terpusat.</p>
                 <div class="mekasur-hero-actions">
-                    <button type="button" class="btn btn-blue viewer-only" onclick="showAdminLogin()">🔒 Masuk sebagai Admin</button>
-                    <button type="button" class="btn btn-cream viewer-only" onclick="setRole('viewer')">👁️ Ambil Nomor (Viewer)</button>
-                    <button type="button" class="btn btn-cream" onclick="openSuratMasukModal()">📥 Input Surat Masuk</button>
+                    <button type="button" class="btn btn-blue viewer-only" onclick="showAdminLogin()"><span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span> Masuk sebagai Admin</button>
+                    <button type="button" class="btn btn-cream viewer-only" onclick="setRole('viewer')"><span class="material-symbols-outlined" aria-hidden="true">person_search</span> Ambil Nomor (Viewer)</button>
+                    <button type="button" class="btn btn-cream" onclick="openSuratMasukModal()"><span class="material-symbols-outlined" aria-hidden="true">inbox</span> Input Surat Masuk</button>
                     <button type="button" class="btn btn-blue admin-only" onclick="navigateToSection('rekap-surat')">📋 Kelola Rekap Surat</button>
                 </div>
             </div>
 
             <div class="template-grid homescreen-feature-grid" style="margin-top: 24px;">
                 <div class="card neo-card bg-white feature-card-link" onclick="navigateToSection('ambil-nomor')">
-                    <div class="feature-card-icon">⚡</div>
+                    <div class="feature-card-icon"><span class="material-symbols-outlined" aria-hidden="true">bolt</span></div>
                     <h3>Cepat</h3>
                     <p>Pembuatan nomor surat otomatis sesuai format baku HIMAMEKA.</p>
                 </div>
                 <div class="card neo-card bg-white feature-card-link" onclick="navigateToSection('rekap-surat')">
-                    <div class="feature-card-icon">🔐</div>
+                    <div class="feature-card-icon"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span></div>
                     <h3>Terkontrol</h3>
                     <p>Permintaan Viewer terpantau dengan sistem persetujuan Admin.</p>
                 </div>
                 <div class="card neo-card bg-white feature-card-link" onclick="navigateToSection('template-surat')">
-                    <div class="feature-card-icon">📄</div>
+                    <div class="feature-card-icon"><span class="material-symbols-outlined" aria-hidden="true">description</span></div>
                     <h3>Lengkap</h3>
                     <p>Tersedia template surat standar siap unduh dan dikelola.</p>
-                </div>
-            </div>
-
-            <!-- Rekap Tahunan Full-Width Rectangular Card -->
-            <div class="card neo-card bg-white feature-card-link rekap-tahunan-banner" onclick="navigateToSection('rekap-tahunan')">
-                <div class="rekap-tahunan-banner-inner">
-                    <div>
-                        <span style="font-size: 1.5rem; margin-right: 10px;">📅</span>
-                        <strong>REKAP TAHUNAN</strong>
-                        <span class="rekap-tahunan-sub">Arsip &amp; status rekapan surat organisasi per periode (2013 – 2027)</span>
-                    </div>
-                    <span class="btn btn-yellow" style="padding: 8px 16px; font-size: 0.9rem;">Buka Rekap Tahunan →</span>
                 </div>
             </div>
         </section>
@@ -358,6 +583,7 @@
                                 <option value="B">Eksternal (Ormawa FT)</option>
                                 <option value="C">Pimpinan Fakultas Teknik (Dekan/Wadek/TU FT)</option>
                                 <option value="D">Eksternal Fakultas/Universitas</option>
+                                <option value="E">Eksternal Lainnya</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -420,8 +646,7 @@
                     <button type="button" class="btn btn-blue" id="btn-open-manual-letter">➕ Catat Surat Manual</button>
                     <button type="button" class="btn btn-cream" id="btn-export-excel">⬇️ Export Excel</button>
                     <button type="button" class="btn btn-cream" id="btn-import-excel">⬆️ Import Excel</button>
-                    <button type="button" class="btn btn-cream" id="btn-seed-initial-letters">📦 Muat 180 Data Awal</button>
-                    <button type="button" class="btn btn-cream" id="btn-open-admin-users">👥 Admin Google</button>
+                    <button type="button" class="btn btn-cream" id="btn-open-number-settings">⚙️ Setting</button>
                     <input type="file" id="import-excel-file" accept=".xlsx" class="hidden">
                 </div>
             </div>
@@ -567,6 +792,45 @@
         <!-- ============================= -->
 
         <!-- Modal: Peringatan Format KOP Surat -->
+        <div id="suggestion-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content suggestion-modal-content">
+                <div class="suggestion-modal-header">
+                    <div>
+                        <span class="community-eyebrow">ULASAN PENGUNJUNG</span>
+                        <h3>Tulis Saran atau Ulasan</h3>
+                    </div>
+                    <button type="button" class="suggestion-modal-close" id="btn-close-suggestion-modal" aria-label="Tutup jendela ulasan">✕</button>
+                </div>
+
+                <form id="homepage-suggestion-form" class="homepage-suggestion-form">
+                    <div class="form-group">
+                        <label for="homepage-suggestion-name">Nama (opsional)</label>
+                        <input type="text" id="homepage-suggestion-name" maxlength="50" placeholder="Contoh: Budi">
+                    </div>
+                    <div class="form-group">
+                        <label for="homepage-suggestion-message">Saran atau ulasan</label>
+                        <textarea id="homepage-suggestion-message" maxlength="400" minlength="5" rows="4" required placeholder="Tuliskan saran atau pengalaman Anda..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-yellow" id="homepage-suggestion-submit">Kirim Ulasan</button>
+                    <p id="homepage-suggestion-status" class="suggestion-status" role="status"></p>
+                </form>
+            </div>
+        </div>
+
+        <div id="suggestion-admin-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content suggestion-admin-modal-content">
+                <div class="suggestion-modal-header">
+                    <div>
+                        <span class="community-eyebrow">ADMIN HOMEPAGE</span>
+                        <h3>Kelola Ulasan Pengunjung</h3>
+                    </div>
+                    <button type="button" class="suggestion-modal-close" id="btn-close-suggestion-admin-modal" aria-label="Tutup kelola ulasan">✕</button>
+                </div>
+                <p class="suggestion-admin-help">Hapus ulasan yang tidak pantas atau tidak sesuai.</p>
+                <div id="suggestion-admin-list" class="suggestion-admin-list"></div>
+            </div>
+        </div>
+
         <div id="kop-warning-modal" class="modal-overlay hidden">
             <div class="card neo-card form-container bg-cream modal-content" style="max-width: 520px; text-align: left;">
                 <div class="header-section bg-yellow text-black" style="padding: 12px 15px; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between;">
@@ -702,6 +966,46 @@
             </div>
         </div>
 
+        <!-- Modal: Pengaturan Nomor Surat & Periode -->
+        <div id="number-settings-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content number-settings-modal">
+                <div class="header-section bg-blue text-cream number-settings-header">
+                    <h3>Pengaturan Nomor Surat</h3>
+                    <button type="button" class="btn btn-yellow" id="btn-close-number-settings">✕</button>
+                </div>
+                <form id="form-number-settings">
+                    <div class="form-group">
+                        <label for="number-active-year">Periode Aktif</label>
+                        <input type="number" id="number-active-year" min="2013" max="2099" required>
+                        <small>Periode digunakan untuk nomor surat dan sinkronisasi arsip.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="number-format-template">Format Nomor Surat</label>
+                        <input type="text" id="number-format-template" required>
+                        <small>Token tersedia: <code>{seq}</code>, <code>{scope}</code>, <code>{type}</code>, <code>{committee}</code>, <code>{org}</code>, <code>{month}</code>, <code>{year}</code>.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="number-start-sequence">Nomor Urut Awal</label>
+                        <input type="number" id="number-start-sequence" min="1" required>
+                        <small>Nomor berikutnya akan mengikuti nilai minimum ini.</small>
+                    </div>
+                    <div class="number-book-status-box">
+                        <div>
+                            <span>Status Buku Mekasure</span>
+                            <strong id="number-book-status">BUKA</strong>
+                        </div>
+                        <small id="number-book-status-description">Periode aktif dapat menerima dan menyimpan nomor surat ke arsip.</small>
+                    </div>
+                    <div class="number-settings-actions">
+                        <button type="submit" class="btn btn-blue">Simpan Pengaturan</button>
+                        <button type="button" class="btn btn-yellow" id="btn-reset-number-period">Reset Nomor Periode Baru</button>
+                        <button type="button" class="btn btn-cream" id="btn-open-mekasure-book">Buka Buku Periode</button>
+                        <button type="button" class="btn btn-yellow" id="btn-close-mekasure-book">Tutup Buku &amp; Buka Periode Baru</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
         <!-- Modal: Kelola Admin Google (Whitelist Email) -->
         <div id="admin-users-modal" class="modal-overlay hidden">
             <div class="card neo-card form-container bg-cream modal-content" style="max-width: 520px; text-align: left;">
@@ -778,6 +1082,28 @@
             </div>
         </div>
 
+        <!-- Modal: Kelola Gambar Divisi Profil (Admin) -->
+        <div id="profile-images-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content hero-manager-modal-box">
+                <div class="header-section bg-blue text-cream" style="padding: 12px 16px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;">
+                    <h3 style="margin: 0; font-size: 1.12rem;">🖼️ Kelola Gambar Divisi</h3>
+                    <button type="button" class="btn btn-yellow" id="btn-close-profile-images" style="padding: 4px 10px; font-size: 0.9rem;">✕</button>
+                </div>
+                <p style="margin-bottom: 14px; color: #444; font-size: 0.9rem;">Gunakan gambar persegi 1:1, ideal 1080×1080 px. Format PNG/JPG/JPEG/WEBP dan otomatis dikompresi.</p>
+                <form id="form-profile-images">
+                    <div class="profile-image-admin-grid">
+                        <div class="form-group"><label for="profile-image-bph">BPH</label><input type="file" id="profile-image-bph" data-profile-id="BPH" accept=".png,.jpg,.jpeg,.webp"><img id="profile-preview-bph" class="profile-image-preview" src="" alt="Preview BPH"></div>
+                        <div class="form-group"><label for="profile-image-posdm">POSDM</label><input type="file" id="profile-image-posdm" data-profile-id="POSDM" accept=".png,.jpg,.jpeg,.webp"><img id="profile-preview-posdm" class="profile-image-preview" src="" alt="Preview POSDM"></div>
+                        <div class="form-group"><label for="profile-image-humkom">HUMKOM</label><input type="file" id="profile-image-humkom" data-profile-id="HUMKOM" accept=".png,.jpg,.jpeg,.webp"><img id="profile-preview-humkom" class="profile-image-preview" src="" alt="Preview HUMKOM"></div>
+                        <div class="form-group"><label for="profile-image-akademik">AKADEMIK</label><input type="file" id="profile-image-akademik" data-profile-id="AKADEMIK" accept=".png,.jpg,.jpeg,.webp"><img id="profile-preview-akademik" class="profile-image-preview" src="" alt="Preview AKADEMIK"></div>
+                        <div class="form-group"><label for="profile-image-robotika">ROBOTIKA</label><input type="file" id="profile-image-robotika" data-profile-id="ROBOTIKA" accept=".png,.jpg,.jpeg,.webp"><img id="profile-preview-robotika" class="profile-image-preview" src="" alt="Preview ROBOTIKA"></div>
+                        <div class="form-group"><label for="profile-image-kewirausahaan">KEWIRAUSAHAAN</label><input type="file" id="profile-image-kewirausahaan" data-profile-id="KEWIRAUSAHAAN" accept=".png,.jpg,.jpeg,.webp"><img id="profile-preview-kewirausahaan" class="profile-image-preview" src="" alt="Preview KEWIRAUSAHAAN"></div>
+                    </div>
+                    <button type="submit" class="btn btn-blue" id="btn-save-profile-images" style="width:100%;">💾 Simpan Gambar Divisi</button>
+                </form>
+            </div>
+        </div>
+
         <!-- Modal: Input Surat Masuk (Viewer & Admin) -->
         <div id="surat-masuk-modal" class="modal-overlay hidden">
             <div class="card neo-card form-container bg-cream modal-content" style="max-width: 520px; text-align: left;">
@@ -837,6 +1163,7 @@
                             <option value="B">Eksternal (Ormawa FT)</option>
                             <option value="C">Pimpinan Fakultas Teknik (Dekan/Wadek/TU FT)</option>
                             <option value="D">Eksternal Fakultas/Universitas</option>
+                            <option value="E">Eksternal Lainnya</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -875,6 +1202,60 @@
                     <div style="display: flex; gap: 10px;">
                         <button type="submit" class="btn btn-blue" id="btn-save-manual-letter" style="flex: 1;">💾 Simpan ke Rekap Surat</button>
                         <button type="button" class="btn btn-yellow" id="btn-cancel-manual-letter" style="flex: 1;">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal: Kelola Arsip Tahunan (Admin) -->
+        <div id="archive-manager-modal" class="modal-overlay hidden">
+            <div class="card neo-card form-container bg-cream modal-content archive-manager-modal">
+                <div class="header-section bg-blue text-cream archive-manager-header">
+                    <h3>Kelola Arsip Tahunan</h3>
+                    <button type="button" class="btn btn-yellow" id="btn-close-archive-modal">✕</button>
+                </div>
+
+                <form id="form-add-archive-year" class="archive-add-year-form">
+                    <label for="archive-new-year">Tambah Tahun Arsip</label>
+                    <div>
+                        <input type="number" id="archive-new-year" min="2013" max="2099" required placeholder="Contoh: 2027">
+                        <button type="submit" class="btn btn-blue">Tambah Tahun</button>
+                    </div>
+                </form>
+
+                <div class="form-group archive-year-select-group">
+                    <label for="archive-year-select">Pilih Tahun yang Dikelola</label>
+                    <select id="archive-year-select"></select>
+                </div>
+
+                <form id="form-archive-year">
+                    <div class="form-group">
+                        <label for="archive-title-input">Judul Arsip</label>
+                        <input type="text" id="archive-title-input" required placeholder="Contoh: Arsip 2026">
+                    </div>
+                    <div class="form-group">
+                        <label for="archive-description-input">Deskripsi</label>
+                        <textarea id="archive-description-input" rows="3" placeholder="Ringkasan isi arsip periode ini"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="archive-letters-input">Nomor Surat (satu nomor per baris)</label>
+                        <textarea id="archive-letters-input" rows="5" placeholder="HIMAMEKA/001/I/2026"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="archive-files-input">Unggah File Arsip</label>
+                        <input type="file" id="archive-files-input" multiple>
+                        <small>PDF, DOC, XLS, RTF, ZIP, atau jenis file lain.</small>
+                    </div>
+                    <div id="archive-existing-files" class="archive-admin-assets"></div>
+                    <div class="form-group">
+                        <label for="archive-photos-input">Unggah Foto Dokumentasi</label>
+                        <input type="file" id="archive-photos-input" accept=".png,.jpg,.jpeg,.webp" multiple>
+                        <small>Foto akan dikompresi otomatis sebelum disimpan.</small>
+                    </div>
+                    <div id="archive-existing-photos" class="archive-admin-assets"></div>
+                    <div class="archive-manager-actions">
+                        <button type="submit" class="btn btn-blue" id="btn-save-archive-year">Simpan Arsip Tahun</button>
+                        <button type="button" class="btn btn-yellow" id="btn-delete-archive-year">Hapus Tahun</button>
                     </div>
                 </form>
             </div>
@@ -924,7 +1305,7 @@
                                 <label for="news-image-input">Upload Gambar Utama</label>
                                 <input type="file" id="news-image-input" accept=".png,.jpg,.jpeg,.webp">
                                 <small id="news-image-hint" style="display:block; margin-top:4px; color:#00539C; font-weight:600;">
-                                    📐 Ukuran ideal: rasio 16:9 (misal 1200×675 px). Gambar otomatis dikompresi agar hemat kuota (&le; 500 KB).
+                                    📐 Ukuran ideal: rasio 16:9 (misal 1200×675 px). Gambar otomatis dikompresi agar hemat kuota (&le; 720 KB).
                                 </small>
                             </div>
                         </div>
@@ -1037,7 +1418,7 @@
         </div>
     </footer>
 
-    <script type="module" src="/static/js/app.js?v=20261214"></script>
+    <script type="module" src="/static/js/app.js?v=20261246"></script>
 </body>
 </html>
 

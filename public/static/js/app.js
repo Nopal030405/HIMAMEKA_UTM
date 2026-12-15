@@ -36,28 +36,28 @@ const DEFAULT_KOP_WARNING =
 const DEFAULT_HERO_SLIDES = [
     {
         id: 'default-1',
-        eyebrow: 'UNIVERSITAS TRUNOJOYO MADURA',
-        title: 'Himpunan Mahasiswa',
-        highlight: 'Mekatronika.',
-        subtitle: 'Portal resmi Himpunan Mahasiswa Mekatronika UTM — pusat informasi, kolaborasi, dan layanan administrasi digital himpunan.',
+        eyebrow: 'HIMPUNAN MAHASISWA MEKATRONIKA UTM',
+        title: 'Wadah Aspirasi',
+        highlight: 'Mahasiswa Mekatronika.',
+        subtitle: 'HIMAMEKA UTM menjadi wadah aspirasi, pengembangan diri, dan kebersamaan mahasiswa Teknik Mekatronika Universitas Trunojoyo Madura.',
         image_url: '/static/assets/hero/slide-1.jpg?v=20261210',
         sort_order: 1
     },
     {
         id: 'default-2',
-        eyebrow: 'UNIVERSITAS TRUNOJOYO MADURA',
-        title: 'Pengajuan Nomor Surat',
-        highlight: 'Cepat & Terkontrol.',
-        subtitle: 'Ajukan penomoran surat kepanitiaan maupun internal organisasi secara instan dengan persetujuan Admin.',
+        eyebrow: 'PENGEMBANGAN & KOLABORASI',
+        title: 'Tumbuh Bersama',
+        highlight: 'Melalui Inovasi.',
+        subtitle: 'HIMAMEKA mendorong mahasiswa untuk belajar, berkarya, dan berkolaborasi melalui kegiatan keilmuan, teknologi, serta kemahasiswaan.',
         image_url: '/static/assets/hero/slide-2.jpg?v=20261210',
         sort_order: 2
     },
     {
         id: 'default-3',
-        eyebrow: 'MEKASUR • HIMAMEKA UTM',
-        title: 'Template Surat Resmi',
-        highlight: 'Siap Pakai.',
-        subtitle: 'Akses format baku surat tugas, undangan, hingga keterangan sesuai standar administrasi himpunan.',
+        eyebrow: 'INFORMASI & KEGIATAN HIMAMEKA',
+        title: 'Terhubung dengan',
+        highlight: 'Kabar Terbaru.',
+        subtitle: 'Temukan pengumuman, agenda, kegiatan, dan informasi resmi HIMAMEKA UTM dalam satu portal yang mudah diakses.',
         image_url: '/static/assets/hero/slide-3.jpg?v=20261210',
         sort_order: 3
     }
@@ -94,6 +94,103 @@ const DEFAULT_CONTACTS = [
     { name: 'Nopal', phone: '082229136632' },
     { name: 'Gita', phone: '081935135877' }
 ];
+
+const DEFAULT_NEWS = [
+    {
+        id: 'news-default-1',
+        category: 'headline',
+        date: '2026-12-14',
+        title: 'HIMAMEKA Gelar Pelatihan Robotika Nasional',
+        content: 'Himpunan Mahasiswa Mekatronika UTM menghadirkan pelatihan robotika nasional bagi mahasiswa untuk memperkuat kemampuan teknis, kolaborasi, dan inovasi berbasis teknologi.',
+        image_url: '/static/assets/hero/slide-1.jpg?v=20261210',
+        storagePath: ''
+    },
+    {
+        id: 'news-default-2',
+        category: 'headline',
+        date: '2026-12-10',
+        title: 'Kolaborasi Mahasiswa Mekatronika dan Industri',
+        content: 'Program kolaborasi dengan mitra industri membuka ruang belajar langsung bagi mahasiswa melalui proyek, kunjungan, dan diskusi pengembangan teknologi.',
+        image_url: '/static/assets/hero/slide-2.jpg?v=20261210',
+        storagePath: ''
+    },
+    {
+        id: 'news-default-3',
+        category: 'headline',
+        date: '2026-12-08',
+        title: 'HIMAMEKA Perkuat Program Pengembangan Keilmuan',
+        content: 'Berbagai agenda pengembangan keilmuan disiapkan untuk mendukung mahasiswa memahami teknologi mekanika, elektronika, dan kendali secara terpadu.',
+        image_url: '/static/assets/hero/slide-3.jpg?v=20261210',
+        storagePath: ''
+    },
+    {
+        id: 'news-default-4',
+        category: 'pengumuman',
+        date: '2026-12-14',
+        title: 'Pendaftaran Pengurus HIMAMEKA 2027 Dibuka',
+        content: 'Pendaftaran pengurus HIMAMEKA periode 2027 telah dibuka. Calon pengurus dapat mengakses informasi persyaratan melalui kanal resmi himpunan.',
+        image_url: '/static/assets/hero/slide-1.jpg?v=20261210',
+        storagePath: ''
+    },
+    {
+        id: 'news-default-5',
+        category: 'pengumuman',
+        date: '2026-12-11',
+        title: 'Jadwal Rapat Koordinasi Divisi',
+        content: 'Rapat koordinasi divisi akan dilaksanakan sesuai jadwal yang telah dibagikan pada grup resmi organisasi.',
+        image_url: '/static/assets/hero/slide-2.jpg?v=20261210',
+        storagePath: ''
+    },
+    {
+        id: 'news-default-6',
+        category: 'kegiatan',
+        date: '2026-12-13',
+        title: 'Workshop Desain Sistem Mekatronika',
+        content: 'Workshop ini membahas perancangan sistem mekanika, elektronika, dan kendali untuk menyelesaikan masalah teknik secara terintegrasi.',
+        image_url: '/static/assets/hero/slide-3.jpg?v=20261210',
+        storagePath: ''
+    },
+    {
+        id: 'news-default-7',
+        category: 'kegiatan',
+        date: '2026-12-09',
+        title: 'Kunjungan Industri dan Sharing Session',
+        content: 'Kegiatan kunjungan industri menjadi ruang bagi mahasiswa untuk mengenal proses kerja, budaya organisasi, dan kebutuhan dunia profesional.',
+        image_url: '/static/assets/hero/slide-1.jpg?v=20261210',
+        storagePath: ''
+    }
+];
+
+const DEFAULT_ARCHIVE_ITEMS = (() => {
+    const years = [];
+    for (let year = 2013; year <= 2026; year += 1) {
+        years.push({
+            year,
+            title: `Arsip ${year}`,
+            description: year === 2026
+                ? 'Dokumentasi nomor surat, berkas organisasi, dan foto kegiatan periode 2026.'
+                : 'Belum ada arsip yang ditambahkan untuk periode ini.',
+            letters: year === 2026
+                ? ['HIMAMEKA/001/I/2026', 'HIMAMEKA/002/I/2026', 'HIMAMEKA/003/I/2026']
+                : [],
+            files: year === 2026
+                ? [
+                    { name: 'Template Surat Tugas', url: '/static/document_templates/Surat_Tugas.rtf', storagePath: '' },
+                    { name: 'Template Surat Undangan', url: '/static/document_templates/Surat_Undangan.rtf', storagePath: '' },
+                    { name: 'Template Surat Keterangan', url: '/static/document_templates/Surat_Keterangan.rtf', storagePath: '' }
+                ]
+                : [],
+            photos: year === 2026
+                ? [
+                    { name: 'Dokumentasi HIMAMEKA 1', url: '/static/assets/hero/slide-1.jpg?v=20261210', storagePath: '' },
+                    { name: 'Dokumentasi HIMAMEKA 2', url: '/static/assets/hero/slide-2.jpg?v=20261210', storagePath: '' },
+                    { name: 'Dokumentasi HIMAMEKA 3', url: '/static/assets/hero/slide-3.jpg?v=20261210', storagePath: '' }
+                ]
+                : []
+        });
+    }
+    return years;
+})();
 
 const escapeHtml = (str = '') => String(str)
     .replace(/&/g, '&amp;')
@@ -250,6 +347,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let incomingApproved = [];
     let incomingPending = [];
     let heroSlides = [];
+    let newsItems = [];
+    let archiveItems = JSON.parse(JSON.stringify(DEFAULT_ARCHIVE_ITEMS));
+    let profileImages = {};
     let templateData = [];
     let contactsData = [...DEFAULT_CONTACTS];
     let adminWhitelist = [];
@@ -257,12 +357,458 @@ document.addEventListener('DOMContentLoaded', () => {
         min_next_letter_number: 1,
         kop_reminder_text: DEFAULT_KOP_WARNING,
         last_assigned_number: 0,
-        active_year: 2026
+        active_year: 2026,
+        number_format_template: '{seq}/{scope}/{type}{committee}/HIMAMEKA/KM-UTM/{month}/{year}'
     };
     let yearsData = {
         '2026': { year: 2026, status: 'active', sekjend: '-', sekretaris1: '-' }
     };
     let selectedDetailYear = 2026;
+    let visitorStatsData = [];
+    let visitorHourlyData = [];
+    let suggestionsData = [];
+    let homepageEngagement = { likeCount: 0 };
+    let visitorChartPeriod = 'all';
+    let suggestionScrollTimer = null;
+
+    const getLocalDateKey = (date = new Date()) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
+
+    const formatHistoryDate = (dateKey) => {
+        const [year, month, day] = dateKey.split('-').map(Number);
+        return new Date(year, month - 1, day).toLocaleDateString('id-ID', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short'
+        });
+    };
+
+    const renderVisitorStats = () => {
+        const totalEl = document.getElementById('visitor-total');
+        const totalLabelEl = document.getElementById('visitor-total-label');
+        const historyEl = document.getElementById('visitor-history-list');
+        const chartTitleEl = document.getElementById('visitor-chart-title');
+        const chartDescriptionEl = document.getElementById('visitor-chart-description');
+        if (!totalEl || !totalLabelEl || !historyEl) return;
+
+        const countsByDate = new Map(visitorStatsData.map((row) => [row.date, Number(row.count || 0)]));
+        const countsByHour = new Map(
+            visitorHourlyData
+                .filter((row) => row.date === getLocalDateKey())
+                .map((row) => [Number(row.hour), Number(row.count || 0)])
+        );
+        const todayKey = getLocalDateKey();
+        let allHistoryRows = [...visitorStatsData]
+            .map((row) => ({
+                dateKey: row.date,
+                count: Number(row.count || 0)
+            }))
+            .sort((a, b) => a.dateKey.localeCompare(b.dateKey));
+
+        if (!allHistoryRows.length) {
+            allHistoryRows.push({ dateKey: todayKey, count: 0 });
+        }
+
+        const total = visitorStatsData.reduce((sum, row) => sum + Number(row.count || 0), 0);
+        const today = countsByDate.get(todayKey) || 0;
+        const isTodayPeriod = visitorChartPeriod === 'today';
+        let historyRows = isTodayPeriod
+            ? Array.from({ length: 24 }, (_, hour) => ({
+                dateKey: `${todayKey}-${String(hour).padStart(2, '0')}`,
+                label: `${String(hour).padStart(2, '0')}:00`,
+                count: countsByHour.get(hour) || 0
+            }))
+            : allHistoryRows;
+
+        if (!isTodayPeriod && allHistoryRows.length > 31) {
+            const monthlyCounts = new Map();
+            allHistoryRows.forEach((row) => {
+                const monthKey = row.dateKey.slice(0, 7);
+                monthlyCounts.set(monthKey, (monthlyCounts.get(monthKey) || 0) + row.count);
+            });
+            historyRows = [...monthlyCounts.entries()]
+                .sort(([a], [b]) => a.localeCompare(b))
+                .map(([monthKey, count]) => {
+                    const [year, month] = monthKey.split('-').map(Number);
+                    return {
+                        dateKey: monthKey,
+                        label: new Date(year, month - 1, 1).toLocaleDateString('id-ID', {
+                            month: 'short',
+                            year: 'numeric'
+                        }),
+                        count
+                    };
+                });
+        } else {
+            historyRows = historyRows.map((row) => ({
+                ...row,
+                label: row.label || formatHistoryDate(row.dateKey).replace(/,.*$/, '')
+            }));
+        }
+        const selectedCount = isTodayPeriod ? today : total;
+        const maxCount = Math.max(1, ...historyRows.map((row) => row.count));
+
+        totalEl.textContent = selectedCount.toLocaleString('id-ID');
+        totalLabelEl.textContent = isTodayPeriod ? 'Kunjungan hari ini' : 'Seluruh kunjungan';
+        if (chartTitleEl) chartTitleEl.textContent = isTodayPeriod ? 'Grafik Kunjungan Hari Ini' : 'Grafik Kunjungan Harian';
+        if (chartDescriptionEl) {
+            chartDescriptionEl.textContent = isTodayPeriod
+                ? 'Jumlah kunjungan pada hari ini.'
+                : 'Riwayat seluruh kunjungan harian.';
+        }
+
+        document.querySelectorAll('[data-visitor-period]').forEach((button) => {
+            const active = button.dataset.visitorPeriod === visitorChartPeriod;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        const chartWidth = 1000;
+        const chartHeight = 150;
+        const margin = { top: 14, right: 12, bottom: 14, left: 12 };
+        const plotWidth = chartWidth - margin.left - margin.right;
+        const plotHeight = chartHeight - margin.top - margin.bottom;
+        const yMax = Math.max(5, Math.ceil(maxCount / 5) * 5);
+        const xStep = historyRows.length > 1 ? plotWidth / (historyRows.length - 1) : plotWidth / 2;
+        const points = historyRows.map((row, index) => ({
+            x: margin.left + (xStep * index),
+            y: margin.top + plotHeight - ((row.count / yMax) * plotHeight),
+            ...row
+        }));
+        const linePath = points.map((point, index) =>
+            `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`
+        ).join(' ');
+
+        historyEl.innerHTML = `
+            <svg class="visitor-chart-svg" viewBox="0 0 ${chartWidth} ${chartHeight}" preserveAspectRatio="none" role="img" aria-label="${isTodayPeriod ? 'Grafik kunjungan per jam hari ini' : 'Grafik seluruh riwayat kunjungan harian'}">
+                <path class="chart-line" d="${linePath}"></path>
+            </svg>
+        `;
+        historyEl.setAttribute(
+            'aria-label',
+            isTodayPeriod ? 'Grafik kunjungan hari ini' : 'Grafik seluruh kunjungan harian'
+        );
+    };
+
+    const renderHomepageEngagement = () => {
+        const likeBtn = document.getElementById('homepage-like-btn');
+        const likeLabel = document.getElementById('homepage-like-label');
+        const likeCount = document.getElementById('homepage-like-count');
+        if (!likeBtn || !likeLabel || !likeCount) return;
+
+        const liked = localStorage.getItem('mekasure_homepage_liked') === 'true';
+        likeBtn.classList.toggle('liked', liked);
+        likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+        likeBtn.querySelector('span:first-child').textContent = liked ? '♥' : '♡';
+        likeLabel.textContent = liked ? 'Disukai' : 'Suka';
+        likeCount.textContent = Number(homepageEngagement.likeCount || 0).toLocaleString('id-ID');
+    };
+
+    const renderSuggestions = () => {
+        const listEl = document.getElementById('homepage-suggestions-list');
+        if (!listEl) return;
+
+        const published = suggestionsData
+            .filter((item) => item.status === 'published')
+            .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+            .slice(0, 6);
+
+        if (!published.length) {
+            listEl.innerHTML = '<div class="suggestions-empty">Belum ada saran. Jadilah pengunjung pertama yang memberi ulasan.</div>';
+            return;
+        }
+
+        listEl.innerHTML = published.map((item) => {
+            const dateText = item.createdAt
+                ? new Date(Number(item.createdAt)).toLocaleString('id-ID', {
+                    dateStyle: 'medium',
+                    timeStyle: 'short'
+                })
+                : 'Baru saja';
+            return `
+                <article class="suggestion-item">
+                    <div class="suggestion-meta">
+                        <strong>${escapeHtml(item.name || 'Anonim')}</strong>
+                        <span>${escapeHtml(dateText)}</span>
+                    </div>
+                    <p class="suggestion-message">${escapeHtml(item.message || '')}</p>
+                </article>
+            `;
+        }).join('');
+
+        startSuggestionAutoScroll();
+    };
+
+    const startSuggestionAutoScroll = () => {
+        const listEl = document.getElementById('homepage-suggestions-list');
+        if (!listEl) return;
+
+        if (suggestionScrollTimer) {
+            clearInterval(suggestionScrollTimer);
+            suggestionScrollTimer = null;
+        }
+        listEl.scrollTop = 0;
+
+        const maxScroll = listEl.scrollHeight - listEl.clientHeight;
+        if (maxScroll <= 0) return;
+
+        suggestionScrollTimer = setInterval(() => {
+            if (listEl.scrollTop >= maxScroll) {
+                listEl.scrollTop = 0;
+            } else {
+                listEl.scrollTop += 1;
+            }
+        }, 45);
+    };
+
+    const trackHomepageVisit = async () => {
+        if (!db || sessionStorage.getItem('mekasure_home_visit_tracked') === 'true') return;
+
+        const dateKey = getLocalDateKey();
+        const statsRef = doc(db, 'visitor_stats', dateKey);
+        const currentHour = new Date().getHours();
+        const hourlyRef = doc(db, 'visitor_hourly', `${dateKey}-${String(currentHour).padStart(2, '0')}`);
+        try {
+            await runTransaction(db, async (tx) => {
+                const statsSnap = await tx.get(statsRef);
+                const currentCount = statsSnap.exists() ? Number(statsSnap.data().count || 0) : 0;
+                const hourlySnap = await tx.get(hourlyRef);
+                const currentHourlyCount = hourlySnap.exists() ? Number(hourlySnap.data().count || 0) : 0;
+                tx.set(statsRef, {
+                    date: dateKey,
+                    count: currentCount + 1,
+                    updatedAt: Date.now()
+                }, { merge: true });
+                tx.set(hourlyRef, {
+                    date: dateKey,
+                    hour: currentHour,
+                    count: currentHourlyCount + 1,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            });
+            sessionStorage.setItem('mekasure_home_visit_tracked', 'true');
+        } catch (err) {
+            console.error('Gagal mencatat kunjungan homepage:', err);
+        }
+    };
+
+    const toggleHomepageLike = async () => {
+        const wasLiked = localStorage.getItem('mekasure_homepage_liked') === 'true';
+        const nextLiked = !wasLiked;
+
+        if (!db) {
+            localStorage.setItem('mekasure_homepage_liked', nextLiked ? 'true' : 'false');
+            homepageEngagement.likeCount = Math.max(0, Number(homepageEngagement.likeCount || 0) + (nextLiked ? 1 : -1));
+            renderHomepageEngagement();
+            return;
+        }
+
+        const engagementRef = doc(db, 'homepage_engagement', 'homepage');
+        try {
+            const updatedCount = await runTransaction(db, async (tx) => {
+                const engagementSnap = await tx.get(engagementRef);
+                const currentCount = engagementSnap.exists()
+                    ? Number(engagementSnap.data().likeCount || 0)
+                    : 0;
+                if (!nextLiked && currentCount <= 0) {
+                    return currentCount;
+                }
+                const nextCount = nextLiked ? currentCount + 1 : currentCount - 1;
+                tx.set(engagementRef, {
+                    likeCount: nextCount,
+                    updatedAt: Date.now()
+                }, { merge: true });
+                return nextCount;
+            });
+            localStorage.setItem('mekasure_homepage_liked', nextLiked ? 'true' : 'false');
+            homepageEngagement.likeCount = updatedCount;
+            renderHomepageEngagement();
+        } catch (err) {
+            console.error('Gagal memperbarui tanda suka:', err);
+            alert('Gagal memperbarui tanda suka. Silakan coba lagi.');
+        }
+    };
+
+    const submitHomepageSuggestion = async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const nameInput = document.getElementById('homepage-suggestion-name');
+        const messageInput = document.getElementById('homepage-suggestion-message');
+        const statusEl = document.getElementById('homepage-suggestion-status');
+        const submitBtn = document.getElementById('homepage-suggestion-submit');
+        const name = (nameInput?.value || '').trim();
+        const message = (messageInput?.value || '').trim();
+
+        if (!db) {
+            if (statusEl) statusEl.textContent = 'Firebase belum dikonfigurasi. Saran belum dapat dikirim.';
+            return;
+        }
+        if (message.length < 5) {
+            if (statusEl) statusEl.textContent = 'Saran minimal 5 karakter.';
+            return;
+        }
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengirim...';
+        }
+        if (statusEl) statusEl.textContent = '';
+
+        try {
+            await addDoc(collection(db, 'suggestions'), {
+                name: name || 'Anonim',
+                message,
+                createdAt: Date.now(),
+                status: 'published'
+            });
+            form.reset();
+            if (statusEl) statusEl.textContent = '✅ Saran berhasil dikirim dan tampil di homepage.';
+            setTimeout(() => {
+                document.getElementById('suggestion-modal')?.classList.add('hidden');
+            }, 900);
+        } catch (err) {
+            console.error('Gagal mengirim saran:', err);
+            if (statusEl) statusEl.textContent = 'Gagal mengirim saran. Silakan coba lagi.';
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Kirim Ulasan';
+            }
+        }
+    };
+
+    document.getElementById('homepage-like-btn')?.addEventListener('click', toggleHomepageLike);
+    document.getElementById('homepage-suggestion-form')?.addEventListener('submit', submitHomepageSuggestion);
+    document.querySelectorAll('[data-visitor-period]').forEach((button) => {
+        button.addEventListener('click', () => {
+            visitorChartPeriod = button.dataset.visitorPeriod || 'all';
+            renderVisitorStats();
+        });
+    });
+
+    const suggestionModal = document.getElementById('suggestion-modal');
+    const openSuggestionModal = () => {
+        suggestionModal?.classList.remove('hidden');
+        document.getElementById('homepage-suggestion-name')?.focus();
+    };
+    const closeSuggestionModal = () => {
+        suggestionModal?.classList.add('hidden');
+    };
+
+    document.getElementById('btn-open-suggestion-modal')?.addEventListener('click', openSuggestionModal);
+    document.getElementById('btn-close-suggestion-modal')?.addEventListener('click', closeSuggestionModal);
+    suggestionModal?.addEventListener('click', (event) => {
+        if (event.target === suggestionModal) closeSuggestionModal();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeSuggestionModal();
+    });
+
+    const suggestionsList = document.getElementById('homepage-suggestions-list');
+    suggestionsList?.addEventListener('pointerenter', () => {
+        if (suggestionScrollTimer) clearInterval(suggestionScrollTimer);
+    });
+    suggestionsList?.addEventListener('pointerleave', startSuggestionAutoScroll);
+    suggestionsList?.addEventListener('touchstart', () => {
+        if (suggestionScrollTimer) clearInterval(suggestionScrollTimer);
+    }, { passive: true });
+    suggestionsList?.addEventListener('touchend', startSuggestionAutoScroll);
+
+    const suggestionAdminModal = document.getElementById('suggestion-admin-modal');
+    const renderSuggestionAdminList = () => {
+        const listEl = document.getElementById('suggestion-admin-list');
+        if (!listEl) return;
+
+        const sorted = [...suggestionsData].sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+        if (!sorted.length) {
+            listEl.innerHTML = '<div class="suggestions-empty">Belum ada ulasan pengunjung.</div>';
+            return;
+        }
+
+        listEl.innerHTML = sorted.map((item) => `
+            <article class="suggestion-admin-item">
+                <div>
+                    <strong>${escapeHtml(item.name || 'Anonim')}</strong>
+                    <p>${escapeHtml(item.message || '')}</p>
+                </div>
+                <button type="button" class="btn btn-yellow suggestion-delete-btn" data-suggestion-id="${escapeHtml(item.id)}">🗑️ Hapus</button>
+            </article>
+        `).join('');
+
+        listEl.querySelectorAll('[data-suggestion-id]').forEach((button) => {
+            button.addEventListener('click', async () => {
+                if (!db || currentRole !== 'admin') return;
+                const suggestionId = button.dataset.suggestionId;
+                if (!suggestionId || !confirm('Hapus ulasan ini?')) return;
+                try {
+                    await deleteDoc(doc(db, 'suggestions', suggestionId));
+                } catch (err) {
+                    alert('Gagal menghapus ulasan: ' + err.message);
+                }
+            });
+        });
+    };
+
+    const openSuggestionAdminModal = () => {
+        if (currentRole !== 'admin') return window.showAdminLogin();
+        renderSuggestionAdminList();
+        suggestionAdminModal?.classList.remove('hidden');
+    };
+    const closeSuggestionAdminModal = () => suggestionAdminModal?.classList.add('hidden');
+
+    document.getElementById('btn-super-admin-suggestions')?.addEventListener('click', () => {
+        closeSuperAdminDrawer();
+        openSuggestionAdminModal();
+    });
+    document.getElementById('btn-close-suggestion-admin-modal')?.addEventListener('click', closeSuggestionAdminModal);
+    suggestionAdminModal?.addEventListener('click', (event) => {
+        if (event.target === suggestionAdminModal) closeSuggestionAdminModal();
+    });
+
+    const exportCommunityData = () => {
+        if (currentRole !== 'admin') return window.showAdminLogin();
+        const rows = [
+            ['TYPE', 'DATE', 'NAME', 'MESSAGE', 'COUNT'],
+            ...visitorStatsData.map((row) => ['VISIT', row.date || '', '', '', Number(row.count || 0)]),
+            ...visitorHourlyData.map((row) => [
+                'HOURLY_VISIT',
+                row.date || '',
+                '',
+                `${String(row.hour || 0).padStart(2, '0')}:00`,
+                Number(row.count || 0)
+            ]),
+            ...suggestionsData.map((item) => [
+                'SUGGESTION',
+                item.createdAt ? new Date(Number(item.createdAt)).toISOString() : '',
+                item.name || 'Anonim',
+                item.message || '',
+                ''
+            ])
+        ];
+        const escapeCsv = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+        const csv = rows.map((row) => row.map(escapeCsv).join(',')).join('\r\n');
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `mekasure-statistik-ulasan-${getLocalDateKey()}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+    };
+
+    document.getElementById('btn-super-admin-export')?.addEventListener('click', () => {
+        closeSuperAdminDrawer();
+        exportCommunityData();
+    });
+    renderVisitorStats();
+    renderHomepageEngagement();
+    renderSuggestions();
 
     // Global helper bindings
     window.navigateToSection = (targetId) => {
@@ -300,6 +846,446 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
+    window.openKabarSection = () => {
+        window.navigateToSection('homescreen');
+        setTimeout(() => {
+            document.getElementById('kabar-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+    };
+
+    // === Profil & Kepengurusan Carousel ===
+    const profileScroller = document.getElementById('profile-card-scroller');
+    const profileCards = profileScroller ? [...profileScroller.querySelectorAll('.profile-division-card')] : [];
+    const profileDetailTitle = document.getElementById('profile-detail-title');
+    const profileDetailDescription = document.getElementById('profile-detail-description');
+    const profileDetailIcon = document.querySelector('.profile-detail-icon .material-symbols-outlined');
+    const profileImagesModal = document.getElementById('profile-images-modal');
+    const formProfileImages = document.getElementById('form-profile-images');
+    const btnSaveProfileImages = document.getElementById('btn-save-profile-images');
+    let profileIndex = 0;
+    let profileAutoTimer = null;
+    let profileResumeTimer = null;
+
+    const applyProfileImages = () => {
+        profileCards.forEach((card) => {
+            const id = card.dataset.profileTitle;
+            const img = card.querySelector('img');
+            if (img) {
+                img.src = profileImages[id]?.image_url || '/static/assets/hero/slide-1.jpg?v=20261210';
+                img.alt = `${id} HIMAMEKA`;
+            }
+        });
+    };
+
+    const scrollProfileCardIntoView = (card) => {
+        if (!profileScroller || !card) return;
+        const left = card.offsetLeft - ((profileScroller.clientWidth - card.clientWidth) / 2);
+        profileScroller.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    };
+
+    const selectProfileCard = (index, shouldScroll = true) => {
+        if (!profileCards.length) return;
+        profileIndex = (index + profileCards.length) % profileCards.length;
+        const card = profileCards[profileIndex];
+        profileCards.forEach((item, idx) => item.classList.toggle('active', idx === profileIndex));
+        if (profileDetailTitle) profileDetailTitle.textContent = card.dataset.profileTitle || '';
+        if (profileDetailDescription) profileDetailDescription.textContent = card.dataset.profileDescription || '';
+        const icon = card.querySelector('.material-symbols-outlined');
+        if (profileDetailIcon && icon) profileDetailIcon.textContent = icon.textContent.trim();
+        if (shouldScroll) scrollProfileCardIntoView(card);
+    };
+
+    const pauseProfileAuto = (resumeDelay = 6500) => {
+        if (profileAutoTimer) clearInterval(profileAutoTimer);
+        if (profileResumeTimer) clearTimeout(profileResumeTimer);
+        profileResumeTimer = setTimeout(() => {
+            const profilePage = document.getElementById('profile-page');
+            if (profilePage && !profilePage.classList.contains('hidden')) startProfileAuto();
+        }, resumeDelay);
+    };
+
+    const startProfileAuto = () => {
+        if (profileAutoTimer) clearInterval(profileAutoTimer);
+        profileAutoTimer = setInterval(() => {
+            const profilePage = document.getElementById('profile-page');
+            if (profilePage && !profilePage.classList.contains('hidden')) {
+                selectProfileCard(profileIndex + 1);
+            }
+        }, 4500);
+    };
+
+    profileCards.forEach((card, index) => {
+        card.addEventListener('click', () => {
+            selectProfileCard(index);
+            pauseProfileAuto();
+        });
+    });
+
+    document.getElementById('profile-prev-btn')?.addEventListener('click', () => {
+        selectProfileCard(profileIndex - 1);
+        pauseProfileAuto();
+    });
+    document.getElementById('profile-next-btn')?.addEventListener('click', () => {
+        selectProfileCard(profileIndex + 1);
+        pauseProfileAuto();
+    });
+    profileScroller?.addEventListener('pointerdown', () => pauseProfileAuto());
+    profileScroller?.addEventListener('mouseenter', () => pauseProfileAuto(8000));
+    profileScroller?.addEventListener('mouseleave', () => pauseProfileAuto(2500));
+
+    const openProfileImagesModal = () => {
+        if (currentRole !== 'admin') return window.showAdminLogin();
+        profileCards.forEach((card) => {
+            const id = card.dataset.profileTitle;
+            const preview = document.getElementById(`profile-preview-${id.toLowerCase()}`);
+            if (preview) preview.src = profileImages[id]?.image_url || '/static/assets/hero/slide-1.jpg?v=20261210';
+        });
+        profileImagesModal?.classList.remove('hidden');
+    };
+
+    document.getElementById('btn-manage-profile-images')?.addEventListener('click', openProfileImagesModal);
+    document.getElementById('btn-close-profile-images')?.addEventListener('click', () => profileImagesModal?.classList.add('hidden'));
+
+    formProfileImages?.querySelectorAll('input[type="file"]').forEach((input) => {
+        input.addEventListener('change', () => {
+            const file = input.files?.[0];
+            const id = input.dataset.profileId;
+            const preview = document.getElementById(`profile-preview-${id.toLowerCase()}`);
+            if (file && preview) preview.src = URL.createObjectURL(file);
+        });
+    });
+
+    formProfileImages?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!db || currentRole !== 'admin') return;
+        if (btnSaveProfileImages) {
+            btnSaveProfileImages.disabled = true;
+            btnSaveProfileImages.textContent = '⏳ Menyimpan...';
+        }
+        try {
+            const nextImages = { ...profileImages };
+            const inputs = [...formProfileImages.querySelectorAll('input[type="file"]')];
+            for (const input of inputs) {
+                const id = input.dataset.profileId;
+                const file = input.files?.[0];
+                if (!file) continue;
+                const uploaded = await uploadHeroAsset(file);
+                nextImages[id] = { image_url: uploaded.url, storagePath: uploaded.storagePath };
+            }
+            await setDoc(doc(db, 'settings', 'profile_divisions'), { items: nextImages });
+            profileImages = nextImages;
+            applyProfileImages();
+            profileImagesModal?.classList.add('hidden');
+        } catch (err) {
+            alert('Gagal menyimpan gambar divisi: ' + err.message);
+        } finally {
+            if (btnSaveProfileImages) {
+                btnSaveProfileImages.disabled = false;
+                btnSaveProfileImages.textContent = '💾 Simpan Gambar Divisi';
+            }
+        }
+    });
+
+    applyProfileImages();
+    startProfileAuto();
+
+    // === Arsip Tahunan & Admin Arsip ===
+    const archiveYearGrid = document.getElementById('archive-year-grid');
+    const archiveManagerModal = document.getElementById('archive-manager-modal');
+    const archiveYearSelect = document.getElementById('archive-year-select');
+    const formAddArchiveYear = document.getElementById('form-add-archive-year');
+    const formArchiveYear = document.getElementById('form-archive-year');
+    const archiveTitleInput = document.getElementById('archive-title-input');
+    const archiveDescriptionInput = document.getElementById('archive-description-input');
+    const archiveLettersInput = document.getElementById('archive-letters-input');
+    const archiveFilesInput = document.getElementById('archive-files-input');
+    const archivePhotosInput = document.getElementById('archive-photos-input');
+    const archiveExistingFiles = document.getElementById('archive-existing-files');
+    const archiveExistingPhotos = document.getElementById('archive-existing-photos');
+    const btnSaveArchiveYear = document.getElementById('btn-save-archive-year');
+    let selectedArchiveYear = 2026;
+    let archivePendingRemovedFiles = new Set();
+    let archivePendingRemovedPhotos = new Set();
+
+    const getArchiveYear = (year) => archiveItems.find((item) => Number(item.year) === Number(year)) || {
+        year: Number(year),
+        title: `Arsip ${year}`,
+        description: 'Belum ada arsip yang ditambahkan untuk periode ini.',
+        letters: [],
+        files: [],
+        photos: []
+    };
+
+    const renderArchiveYears = () => {
+        if (!archiveYearGrid) return;
+        archiveYearGrid.innerHTML = '';
+        const sorted = [...archiveItems].sort((a, b) => Number(b.year) - Number(a.year));
+        sorted.forEach((item) => {
+            const letters = Array.isArray(item.letters) ? item.letters : [];
+            const files = Array.isArray(item.files) ? item.files : [];
+            const photos = Array.isArray(item.photos) ? item.photos : [];
+            const count = letters.length + files.length + photos.length;
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = `archive-year-card${count ? '' : ' empty'}`;
+            card.innerHTML = `
+                <div>
+                    <strong>${escapeHtml(item.year)}</strong>
+                    <span>${escapeHtml(item.title || `Arsip ${item.year}`)}</span>
+                </div>
+                <small><span class="material-symbols-outlined" aria-hidden="true">${count ? 'folder_open' : 'inventory_2'}</span>${count ? `${count} item arsip` : 'Belum ada arsip'}</small>
+            `;
+            card.addEventListener('click', () => openArchiveDetail(item.year));
+            archiveYearGrid.appendChild(card);
+        });
+    };
+
+    const openArchiveDetail = (year) => {
+        selectedArchiveYear = Number(year);
+        renderArchiveDetail();
+        window.navigateToSection('archive-detail');
+    };
+
+    const renderArchiveDetail = () => {
+        const item = getArchiveYear(selectedArchiveYear);
+        const letters = Array.isArray(item.letters) ? item.letters : [];
+        const files = Array.isArray(item.files) ? item.files : [];
+        const photos = Array.isArray(item.photos) ? item.photos : [];
+        const title = document.getElementById('archive-detail-title');
+        const description = document.getElementById('archive-detail-description');
+        const letterList = document.getElementById('archive-letter-list');
+        const fileList = document.getElementById('archive-file-list');
+        const photoGrid = document.getElementById('archive-photo-grid');
+        if (title) title.textContent = item.title || `Arsip ${item.year}`;
+        if (description) description.textContent = item.description || 'Belum ada deskripsi untuk periode ini.';
+        const statLetters = document.getElementById('archive-stat-letters');
+        const statFiles = document.getElementById('archive-stat-files');
+        const statPhotos = document.getElementById('archive-stat-photos');
+        if (statLetters) statLetters.textContent = String(letters.length);
+        if (statFiles) statFiles.textContent = String(files.length);
+        if (statPhotos) statPhotos.textContent = String(photos.length);
+
+        if (letterList) {
+            letterList.innerHTML = letters.length
+                ? letters.map((letter) => `<div class="archive-letter-item">${escapeHtml(letter)}</div>`).join('')
+                : '<div class="archive-empty">Belum ada nomor surat untuk periode ini.</div>';
+        }
+        if (fileList) {
+            fileList.innerHTML = files.length
+                ? files.map((file) => `<a class="archive-file-item" href="${escapeHtml(file.url)}" target="_blank" rel="noopener"><span>${escapeHtml(file.name)}</span><span class="material-symbols-outlined" aria-hidden="true">download</span></a>`).join('')
+                : '<div class="archive-empty">Belum ada file untuk periode ini.</div>';
+        }
+        if (photoGrid) {
+            photoGrid.innerHTML = photos.length
+                ? photos.map((photo) => `<img src="${escapeHtml(photo.url)}" alt="${escapeHtml(photo.name)}" loading="lazy" onerror="this.style.display='none'">`).join('')
+                : '<div class="archive-empty" style="grid-column:1/-1;">Belum ada foto dokumentasi untuk periode ini.</div>';
+        }
+    };
+
+    const renderArchiveAdminOptions = (preferredYear = selectedArchiveYear) => {
+        if (!archiveYearSelect) return;
+        const selected = Number(preferredYear || archiveYearSelect.value || selectedArchiveYear);
+        archiveYearSelect.innerHTML = [...archiveItems]
+            .sort((a, b) => Number(b.year) - Number(a.year))
+            .map((item) => `<option value="${Number(item.year)}">Tahun ${Number(item.year)}</option>`)
+            .join('');
+        archiveYearSelect.value = String(selected);
+    };
+
+    const renderArchiveAdminAssets = () => {
+        const item = getArchiveYear(Number(archiveYearSelect?.value || selectedArchiveYear));
+        const files = Array.isArray(item.files) ? item.files : [];
+        const photos = Array.isArray(item.photos) ? item.photos : [];
+        if (archiveExistingFiles) {
+            archiveExistingFiles.innerHTML = files.length
+                ? files.map((file, index) => `<div class="archive-admin-asset-row"><span>${escapeHtml(file.name)}</span><button type="button" data-file-index="${index}">${archivePendingRemovedFiles.has(index) ? 'Batal Hapus' : 'Hapus'}</button></div>`).join('')
+                : '<small>Belum ada file tersimpan.</small>';
+            archiveExistingFiles.querySelectorAll('[data-file-index]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const index = Number(button.dataset.fileIndex);
+                    if (archivePendingRemovedFiles.has(index)) archivePendingRemovedFiles.delete(index);
+                    else archivePendingRemovedFiles.add(index);
+                    renderArchiveAdminAssets();
+                });
+            });
+        }
+        if (archiveExistingPhotos) {
+            archiveExistingPhotos.innerHTML = photos.length
+                ? photos.map((photo, index) => `<div class="archive-admin-asset-row"><span>${escapeHtml(photo.name)}</span><button type="button" data-photo-index="${index}">${archivePendingRemovedPhotos.has(index) ? 'Batal Hapus' : 'Hapus'}</button></div>`).join('')
+                : '<small>Belum ada foto tersimpan.</small>';
+            archiveExistingPhotos.querySelectorAll('[data-photo-index]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const index = Number(button.dataset.photoIndex);
+                    if (archivePendingRemovedPhotos.has(index)) archivePendingRemovedPhotos.delete(index);
+                    else archivePendingRemovedPhotos.add(index);
+                    renderArchiveAdminAssets();
+                });
+            });
+        }
+    };
+
+    const populateArchiveAdminForm = () => {
+        const year = Number(archiveYearSelect?.value || selectedArchiveYear);
+        const item = getArchiveYear(year);
+        selectedArchiveYear = year;
+        archivePendingRemovedFiles = new Set();
+        archivePendingRemovedPhotos = new Set();
+        if (archiveTitleInput) archiveTitleInput.value = item.title || `Arsip ${year}`;
+        if (archiveDescriptionInput) archiveDescriptionInput.value = item.description || '';
+        if (archiveLettersInput) archiveLettersInput.value = (item.letters || []).join('\n');
+        if (archiveFilesInput) archiveFilesInput.value = '';
+        if (archivePhotosInput) archivePhotosInput.value = '';
+        renderArchiveAdminAssets();
+    };
+
+    const openArchiveManagerModal = () => {
+        if (currentRole !== 'admin') return window.showAdminLogin();
+        renderArchiveAdminOptions();
+        populateArchiveAdminForm();
+        archiveManagerModal?.classList.remove('hidden');
+    };
+
+    const persistArchiveItems = async (nextItems) => {
+        archiveItems = nextItems;
+        renderArchiveYears();
+        renderArchiveDetail();
+        if (db) await setDoc(doc(db, 'settings', 'archive'), { items: nextItems });
+    };
+
+    const ensureArchiveYear = async (year) => {
+        if (archiveItems.some((item) => Number(item.year) === Number(year))) return;
+        const nextItems = [...archiveItems, {
+            year: Number(year),
+            title: `Arsip ${year}`,
+            description: 'Belum ada arsip yang ditambahkan untuk periode ini.',
+            letters: [],
+            files: [],
+            photos: []
+        }];
+        await persistArchiveItems(nextItems);
+    };
+
+    const syncLettersToArchive = async () => {
+        const approved = allLetters.filter((letter) => {
+            const isApproved = letter.status === 'approved' || (!letter.status && letter.nomor && !String(letter.nomor).startsWith('REQ-'));
+            return isApproved && letter.nomor && !String(letter.nomor).startsWith('REQ-');
+        });
+        if (!approved.length) return;
+
+        const nextItems = archiveItems.map((item) => {
+            const approvedLetters = approved
+                .filter((letter) => Number(letter.year || getActiveYear()) === Number(item.year))
+                .map((letter) => String(letter.nomor).trim())
+                .filter(Boolean);
+            const letters = [...(Array.isArray(item.letters) ? item.letters : []), ...approvedLetters]
+                .map((letter) => String(letter).trim())
+                .filter(Boolean)
+                .filter((letter, index, rows) => rows.indexOf(letter) === index)
+                .sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+            return { ...item, letters };
+        });
+
+        if (JSON.stringify(nextItems) === JSON.stringify(archiveItems)) return;
+        archiveItems = nextItems;
+        renderArchiveYears();
+        renderArchiveDetail();
+        if (db) {
+            try {
+                await setDoc(doc(db, 'settings', 'archive'), { items: nextItems });
+            } catch (err) {
+                console.warn('Sinkronisasi nomor surat ke arsip gagal:', err);
+            }
+        }
+    };
+
+    document.getElementById('btn-manage-archive')?.addEventListener('click', openArchiveManagerModal);
+    document.getElementById('btn-close-archive-modal')?.addEventListener('click', () => archiveManagerModal?.classList.add('hidden'));
+    archiveYearSelect?.addEventListener('change', populateArchiveAdminForm);
+
+    formAddArchiveYear?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (currentRole !== 'admin') return;
+        const input = document.getElementById('archive-new-year');
+        const year = Number(input?.value);
+        if (!year || year < 2013 || year > 2099 || archiveItems.some((item) => Number(item.year) === year)) return;
+        const nextItems = [...archiveItems, {
+            year,
+            title: `Arsip ${year}`,
+            description: 'Belum ada arsip yang ditambahkan untuk periode ini.',
+            letters: [],
+            files: [],
+            photos: []
+        }];
+        try {
+            await persistArchiveItems(nextItems);
+            selectedArchiveYear = year;
+            renderArchiveAdminOptions(year);
+            populateArchiveAdminForm();
+            if (input) input.value = '';
+        } catch (err) {
+            alert('Gagal menambah tahun arsip: ' + err.message);
+        }
+    });
+
+    formArchiveYear?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!db || currentRole !== 'admin') return;
+        const year = Number(archiveYearSelect?.value || selectedArchiveYear);
+        const current = getArchiveYear(year);
+        if (btnSaveArchiveYear) {
+            btnSaveArchiveYear.disabled = true;
+            btnSaveArchiveYear.textContent = 'Menyimpan...';
+        }
+        try {
+            const files = (current.files || []).filter((_, index) => !archivePendingRemovedFiles.has(index));
+            const photos = (current.photos || []).filter((_, index) => !archivePendingRemovedPhotos.has(index));
+            for (const file of [...(archiveFilesInput?.files || [])]) {
+                const uploaded = await uploadTemplateAsset(file);
+                files.push({ name: file.name, url: uploaded.url, storagePath: uploaded.storagePath });
+            }
+            for (const file of [...(archivePhotosInput?.files || [])]) {
+                const uploaded = await uploadHeroAsset(file);
+                photos.push({ name: file.name, url: uploaded.url, storagePath: uploaded.storagePath });
+            }
+            const updated = {
+                year,
+                title: archiveTitleInput?.value.trim() || `Arsip ${year}`,
+                description: archiveDescriptionInput?.value.trim() || '',
+                letters: (archiveLettersInput?.value || '').split('\n').map((line) => line.trim()).filter(Boolean),
+                files,
+                photos
+            };
+            const nextItems = archiveItems.map((item) => Number(item.year) === year ? updated : item);
+            await persistArchiveItems(nextItems);
+            archiveManagerModal?.classList.add('hidden');
+        } catch (err) {
+            alert('Gagal menyimpan arsip: ' + err.message);
+        } finally {
+            if (btnSaveArchiveYear) {
+                btnSaveArchiveYear.disabled = false;
+                btnSaveArchiveYear.textContent = 'Simpan Arsip Tahun';
+            }
+        }
+    });
+
+    document.getElementById('btn-delete-archive-year')?.addEventListener('click', async () => {
+        if (!db || currentRole !== 'admin') return;
+        const year = Number(archiveYearSelect?.value || selectedArchiveYear);
+        if (!confirm(`Hapus seluruh arsip tahun ${year}?`)) return;
+        try {
+            const nextItems = archiveItems.filter((item) => Number(item.year) !== year);
+            await persistArchiveItems(nextItems);
+            selectedArchiveYear = nextItems[0]?.year || 2026;
+            renderArchiveAdminOptions(selectedArchiveYear);
+            populateArchiveAdminForm();
+        } catch (err) {
+            alert('Gagal menghapus tahun arsip: ' + err.message);
+        }
+    });
+
+    renderArchiveYears();
+    renderArchiveDetail();
+
     window.showAdminLogin = () => {
         const modal = document.getElementById('admin-login-modal');
         const errBox = document.getElementById('admin-access-error');
@@ -307,6 +1293,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (errBox) errBox.classList.add('hidden');
         if (statusEl) statusEl.textContent = '';
         if (modal) modal.classList.remove('hidden');
+    };
+
+    const updateSuperAdminDrawerState = () => {
+        const userInfo = document.getElementById('super-admin-user-info');
+        const emailEl = document.getElementById('super-admin-email');
+        if (userInfo) userInfo.classList.toggle('hidden', currentRole !== 'admin');
+        if (emailEl) emailEl.textContent = currentRole === 'admin' ? (currentAdminEmail || 'Admin HIMAMEKA') : '';
     };
 
     window.setRole = (role, shouldNavigate = true) => {
@@ -317,6 +1310,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (emailBadge) {
             emailBadge.textContent = role === 'admin' && currentAdminEmail ? currentAdminEmail : '';
         }
+        updateSuperAdminDrawerState();
 
         updateViewerNotice();
         filterTable();
@@ -331,6 +1325,198 @@ document.addEventListener('DOMContentLoaded', () => {
             window.navigateToSection('homescreen');
         }
     };
+
+    // === Super Admin Drawer & Number Settings ===
+    const superAdminDrawer = document.getElementById('super-admin-drawer');
+    const superAdminOverlay = document.getElementById('super-admin-overlay');
+    const closeSuperAdminDrawer = () => {
+        superAdminDrawer?.classList.remove('open');
+        window.setTimeout(() => superAdminOverlay?.classList.add('hidden'), 320);
+    };
+    const openSuperAdminDrawer = () => {
+        if (!superAdminOverlay || !superAdminDrawer) return;
+        superAdminOverlay.classList.remove('hidden');
+        window.requestAnimationFrame(() => superAdminDrawer.classList.add('open'));
+    };
+
+    document.getElementById('btn-open-super-admin')?.addEventListener('click', openSuperAdminDrawer);
+    document.getElementById('btn-close-super-admin')?.addEventListener('click', closeSuperAdminDrawer);
+    superAdminOverlay?.addEventListener('click', closeSuperAdminDrawer);
+    document.querySelectorAll('[data-drawer-target]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const target = button.dataset.drawerTarget;
+            closeSuperAdminDrawer();
+            if (target === 'kabar') window.openKabarSection();
+            else window.navigateToSection(target);
+        });
+    });
+
+    document.getElementById('btn-super-admin-login')?.addEventListener('click', () => {
+        closeSuperAdminDrawer();
+        window.showAdminLogin();
+    });
+    document.getElementById('btn-super-admin-logout')?.addEventListener('click', () => {
+        closeSuperAdminDrawer();
+        document.getElementById('btn-logout')?.click();
+    });
+
+    const numberSettingsModal = document.getElementById('number-settings-modal');
+    const numberActiveYearInput = document.getElementById('number-active-year');
+    const numberFormatTemplateInput = document.getElementById('number-format-template');
+    const numberStartSequenceInput = document.getElementById('number-start-sequence');
+    const numberBookStatus = document.getElementById('number-book-status');
+    const numberBookStatusDescription = document.getElementById('number-book-status-description');
+    const btnOpenMekasureBook = document.getElementById('btn-open-mekasure-book');
+    const btnCloseMekasureBook = document.getElementById('btn-close-mekasure-book');
+    const updateNumberBookStatus = () => {
+        const activeYear = Number(numberActiveYearInput?.value || getActiveYear());
+        const isClosed = yearsData[String(activeYear)]?.status === 'retired';
+        if (numberBookStatus) {
+            numberBookStatus.textContent = isClosed ? 'TUTUP' : 'BUKA';
+            numberBookStatus.classList.toggle('closed', isClosed);
+        }
+        if (numberBookStatusDescription) {
+            numberBookStatusDescription.textContent = isClosed
+                ? `Periode ${activeYear} telah ditutup dan tersimpan sebagai arsip.`
+                : `Periode ${activeYear} aktif dan dapat menyimpan nomor surat ke arsip.`;
+        }
+        if (btnOpenMekasureBook) btnOpenMekasureBook.disabled = !isClosed;
+        if (btnCloseMekasureBook) btnCloseMekasureBook.disabled = isClosed;
+    };
+    const populateNumberSettings = () => {
+        if (numberActiveYearInput) numberActiveYearInput.value = String(getActiveYear());
+        if (numberFormatTemplateInput) numberFormatTemplateInput.value = generalSettings.number_format_template
+            || '{seq}/{scope}/{type}{committee}/HIMAMEKA/KM-UTM/{month}/{year}';
+        if (numberStartSequenceInput) numberStartSequenceInput.value = String(generalSettings.min_next_letter_number || 1);
+        updateNumberBookStatus();
+    };
+    const openNumberSettings = () => {
+        if (currentRole !== 'admin') return window.showAdminLogin();
+        populateNumberSettings();
+        numberSettingsModal?.classList.remove('hidden');
+        closeSuperAdminDrawer();
+    };
+
+    document.getElementById('btn-super-admin-settings')?.addEventListener('click', openNumberSettings);
+    document.getElementById('btn-open-number-settings')?.addEventListener('click', openNumberSettings);
+    document.getElementById('btn-close-number-settings')?.addEventListener('click', () => numberSettingsModal?.classList.add('hidden'));
+    numberActiveYearInput?.addEventListener('change', updateNumberBookStatus);
+    document.getElementById('form-number-settings')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!db || currentRole !== 'admin') return;
+        const activeYear = Number(numberActiveYearInput?.value || getActiveYear());
+        const formatTemplate = numberFormatTemplateInput?.value.trim();
+        const startSequence = Number(numberStartSequenceInput?.value || 1);
+        if (!formatTemplate || !formatTemplate.includes('{seq}') || startSequence < 1) {
+            alert('Format harus memuat {seq} dan nomor awal minimal 1.');
+            return;
+        }
+        try {
+            await setDoc(doc(db, 'settings', 'general'), {
+                active_year: activeYear,
+                number_format_template: formatTemplate,
+                min_next_letter_number: startSequence
+            }, { merge: true });
+            generalSettings = { ...generalSettings, active_year: activeYear, number_format_template: formatTemplate, min_next_letter_number: startSequence };
+            await ensureArchiveYear(activeYear);
+            await syncLettersToArchive();
+            updateNumberBookStatus();
+            refreshNextNumberUI();
+            numberSettingsModal?.classList.add('hidden');
+            alert('Pengaturan nomor surat berhasil disimpan.');
+        } catch (err) {
+            alert('Gagal menyimpan pengaturan nomor: ' + err.message);
+        }
+    });
+
+    document.getElementById('btn-reset-number-period')?.addEventListener('click', async () => {
+        if (!db || currentRole !== 'admin') return;
+        const activeYear = Number(numberActiveYearInput?.value || getActiveYear());
+        if (!confirm(`Reset nomor urut periode ${activeYear} kembali ke #001?`)) return;
+        try {
+            await setDoc(doc(db, 'settings', 'general'), {
+                active_year: activeYear,
+                min_next_letter_number: 1,
+                last_assigned_number: 0
+            }, { merge: true });
+            generalSettings = { ...generalSettings, active_year: activeYear, min_next_letter_number: 1, last_assigned_number: 0 };
+            if (numberStartSequenceInput) numberStartSequenceInput.value = '1';
+            refreshNextNumberUI();
+            alert(`Nomor urut periode ${activeYear} telah direset ke #001.`);
+        } catch (err) {
+            alert('Gagal mereset nomor periode: ' + err.message);
+        }
+    });
+
+    btnOpenMekasureBook?.addEventListener('click', async () => {
+        if (!db || currentRole !== 'admin') return;
+        const year = Number(numberActiveYearInput?.value || getActiveYear());
+        if (!confirm(`Buka buku Mekasure untuk periode ${year}?`)) return;
+        try {
+            await ensureArchiveYear(year);
+            const batch = writeBatch(db);
+            batch.set(doc(db, 'years', String(year)), {
+                year,
+                status: 'active',
+                sekjend: yearsData[String(year)]?.sekjend || '-',
+                sekretaris1: yearsData[String(year)]?.sekretaris1 || '-'
+            }, { merge: true });
+            batch.set(doc(db, 'settings', 'general'), {
+                active_year: year,
+                min_next_letter_number: 1,
+                last_assigned_number: 0,
+                book_status: 'open'
+            }, { merge: true });
+            await batch.commit();
+            yearsData[String(year)] = { year, status: 'active', sekjend: '-', sekretaris1: '-' };
+            generalSettings = { ...generalSettings, active_year: year, min_next_letter_number: 1, last_assigned_number: 0, book_status: 'open' };
+            if (numberStartSequenceInput) numberStartSequenceInput.value = '1';
+            updateNumberBookStatus();
+            refreshNextNumberUI();
+            alert(`Buku Mekasure periode ${year} telah dibuka.`);
+        } catch (err) {
+            alert('Gagal membuka buku Mekasure: ' + err.message);
+        }
+    });
+
+    btnCloseMekasureBook?.addEventListener('click', async () => {
+        if (!db || currentRole !== 'admin') return;
+        const year = Number(numberActiveYearInput?.value || getActiveYear());
+        const nextYear = year + 1;
+        if (!confirm(`Tutup buku periode ${year}, simpan nomor surat ke arsip, lalu buka periode ${nextYear}?`)) return;
+        try {
+            await ensureArchiveYear(year);
+            await ensureArchiveYear(nextYear);
+            await syncLettersToArchive();
+            const batch = writeBatch(db);
+            batch.set(doc(db, 'years', String(year)), { year, status: 'retired' }, { merge: true });
+            batch.set(doc(db, 'years', String(nextYear)), {
+                year: nextYear,
+                status: 'active',
+                sekjend: '-',
+                sekretaris1: '-'
+            }, { merge: true });
+            batch.set(doc(db, 'settings', 'general'), {
+                active_year: nextYear,
+                min_next_letter_number: 1,
+                last_assigned_number: 0,
+                book_status: 'open'
+            }, { merge: true });
+            await batch.commit();
+            yearsData[String(year)] = { year, status: 'retired' };
+            yearsData[String(nextYear)] = { year: nextYear, status: 'active', sekjend: '-', sekretaris1: '-' };
+            generalSettings = { ...generalSettings, active_year: nextYear, min_next_letter_number: 1, last_assigned_number: 0, book_status: 'open' };
+            if (numberActiveYearInput) numberActiveYearInput.value = String(nextYear);
+            if (numberStartSequenceInput) numberStartSequenceInput.value = '1';
+            updateNumberBookStatus();
+            refreshNextNumberUI();
+            alert(`Buku periode ${year} ditutup dan arsip tersimpan. Periode ${nextYear} telah dibuka dengan nomor awal #001.`);
+        } catch (err) {
+            alert('Gagal menutup buku Mekasure: ' + err.message);
+        }
+    });
+
+    updateSuperAdminDrawerState();
 
     // === Viewer Notice & Button Text ===
     const updateViewerNotice = () => {
@@ -664,12 +1850,13 @@ document.addEventListener('DOMContentLoaded', () => {
         renderPendingTable();
         updatePendingBadge();
         refreshNextNumberUI();
+        syncLettersToArchive();
     };
 
     // === Approve, Reject, Edit, Delete ===
     const buildOfficialNumber = (seq, tanggal, lingkup, jenis, isKepanitiaan, namaKegiatan) => {
         const romawiMonths = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-        let year = '2026';
+        let year = String(getActiveYear());
         let romawi = '-';
         if (tanggal && tanggal.includes('-')) {
             const parts = tanggal.split('-');
@@ -679,11 +1866,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (mIdx >= 0 && mIdx < 12) romawi = romawiMonths[mIdx];
             }
         }
-        let panpelPart = '';
-        if (isKepanitiaan && namaKegiatan && namaKegiatan !== '-') {
-            panpelPart = `/Panpel${String(namaKegiatan).replace(/\s+/g, '')}`;
-        }
-        return `${pad3(seq)}/${lingkup}/${jenis}${panpelPart}/HIMAMEKA/KM-UTM/${romawi}/${year}`;
+        const committee = isKepanitiaan && namaKegiatan && namaKegiatan !== '-'
+            ? `/Panpel${String(namaKegiatan).replace(/\s+/g, '')}`
+            : '';
+        const template = generalSettings.number_format_template
+            || '{seq}/{scope}/{type}{committee}/HIMAMEKA/KM-UTM/{month}/{year}';
+        return template
+            .replaceAll('{seq}', pad3(seq))
+            .replaceAll('{scope}', String(lingkup || '-'))
+            .replaceAll('{type}', String(jenis || '-'))
+            .replaceAll('{committee}', committee)
+            .replaceAll('{org}', 'HIMAMEKA')
+            .replaceAll('{month}', romawi)
+            .replaceAll('{year}', year);
     };
 
     window.approveSurat = async (id) => {
@@ -1595,6 +2790,291 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // === Kabar, Pengumuman & Kegiatan ===
+    const newsManagerModal = document.getElementById('news-manager-modal');
+    const newsAdminList = document.getElementById('news-admin-list');
+    const formNewsItem = document.getElementById('form-news-item');
+    const newsEditIdInput = document.getElementById('news-edit-id');
+    const newsCategoryInput = document.getElementById('news-category-input');
+    const newsDateInput = document.getElementById('news-date-input');
+    const newsTitleInput = document.getElementById('news-title-input');
+    const newsImageInput = document.getElementById('news-image-input');
+    const newsContentInput = document.getElementById('news-content-input');
+    const newsPreviewWrap = document.getElementById('news-preview-wrap');
+    const newsPreviewImg = document.getElementById('news-preview-img');
+    const newsFormTitle = document.getElementById('news-form-title');
+    const btnCancelNewsEdit = document.getElementById('btn-cancel-news-edit');
+    const btnSaveNewsItem = document.getElementById('btn-save-news-item');
+
+    const formatNewsDate = (date) => {
+        if (!date) return '-';
+        const parsed = new Date(`${date}T00:00:00`);
+        if (Number.isNaN(parsed.getTime())) return date;
+        return new Intl.DateTimeFormat('id-ID', {
+            day: '2-digit', month: 'short', year: 'numeric'
+        }).format(parsed);
+    };
+
+    const newsCategoryLabel = (category) => ({
+        headline: 'Headline',
+        pengumuman: 'Pengumuman',
+        kegiatan: 'Kegiatan'
+    }[category] || 'Informasi');
+
+    const openNewsDetail = (item) => {
+        if (!item) return;
+        const detailCategory = document.getElementById('news-detail-category');
+        const detailBreadcrumb = document.getElementById('news-detail-breadcrumb');
+        const detailTitle = document.getElementById('news-detail-title');
+        const detailDate = document.getElementById('news-detail-date');
+        const detailImage = document.getElementById('news-detail-image');
+        const detailContent = document.getElementById('news-detail-content');
+        const label = newsCategoryLabel(item.category);
+        if (detailCategory) detailCategory.textContent = label.toUpperCase();
+        if (detailBreadcrumb) detailBreadcrumb.textContent = label;
+        if (detailTitle) detailTitle.textContent = item.title || 'Informasi HIMAMEKA';
+        if (detailDate) detailDate.textContent = `📅 ${formatNewsDate(item.date)}`;
+        if (detailImage) {
+            detailImage.src = item.image_url || '/static/assets/hero/slide-1.jpg?v=20261210';
+            detailImage.alt = item.title || 'Gambar utama informasi';
+        }
+        if (detailContent) {
+            detailContent.innerHTML = escapeHtml(item.content || '').replace(/\n/g, '<br>');
+        }
+        window.navigateToSection('news-detail');
+    };
+
+    const renderNewsSection = () => {
+        const featuredEl = document.getElementById('news-headline-featured');
+        const subgridEl = document.getElementById('news-headline-subgrid');
+        const announcementEl = document.getElementById('news-pengumuman-list');
+        const activityEl = document.getElementById('news-kegiatan-list');
+        const sorted = [...newsItems].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        const headlines = sorted.filter((item) => item.category === 'headline');
+        const announcements = sorted.filter((item) => item.category === 'pengumuman');
+        const activities = sorted.filter((item) => item.category === 'kegiatan');
+
+        if (featuredEl) {
+            featuredEl.innerHTML = '';
+            const featured = headlines[0];
+            if (!featured) {
+                featuredEl.innerHTML = '<div class="kabar-empty">Belum ada headline.</div>';
+            } else {
+                const card = document.createElement('article');
+                card.className = 'kabar-featured-card';
+                card.innerHTML = `
+                    <img src="${escapeHtml(featured.image_url)}" alt="${escapeHtml(featured.title)}" onerror="this.src='/static/assets/hero/slide-1.jpg?v=20261210'">
+                    <div class="kabar-featured-overlay">
+                        <span class="kabar-featured-label">Headline Utama</span>
+                        <h3>${escapeHtml(featured.title)}</h3>
+                        <p>${escapeHtml(formatNewsDate(featured.date))}</p>
+                    </div>
+                `;
+                card.addEventListener('click', () => openNewsDetail(featured));
+                card.setAttribute('role', 'button');
+                card.tabIndex = 0;
+                card.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') openNewsDetail(featured);
+                });
+                featuredEl.appendChild(card);
+            }
+        }
+
+        if (subgridEl) {
+            subgridEl.innerHTML = '';
+            headlines.slice(1, 5).forEach((item) => {
+                const card = document.createElement('article');
+                card.className = 'kabar-mini-card';
+                card.innerHTML = `
+                    <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" onerror="this.src='/static/assets/hero/slide-1.jpg?v=20261210'">
+                    <div class="kabar-mini-copy"><small>${escapeHtml(formatNewsDate(item.date))}</small><h4>${escapeHtml(item.title)}</h4></div>
+                `;
+                card.style.animationDelay = `${Math.min(headlines.indexOf(item) * 70, 280)}ms`;
+                card.addEventListener('click', () => openNewsDetail(item));
+                card.setAttribute('role', 'button');
+                card.tabIndex = 0;
+                subgridEl.appendChild(card);
+            });
+        }
+
+        const renderSideList = (container, rows, emptyText) => {
+            if (!container) return;
+            container.innerHTML = '';
+            if (!rows.length) {
+                container.innerHTML = `<div class="kabar-empty">${escapeHtml(emptyText)}</div>`;
+                return;
+            }
+            rows.forEach((item, idx) => {
+                const row = document.createElement('article');
+                row.className = 'kabar-list-item';
+                row.innerHTML = `
+                    <span class="kabar-list-number">${String(idx + 1).padStart(2, '0')}</span>
+                    <div><small>${escapeHtml(formatNewsDate(item.date))}</small><h4>${escapeHtml(item.title)}</h4></div>
+                `;
+                row.style.animationDelay = `${Math.min(idx * 70, 280)}ms`;
+                row.addEventListener('click', () => openNewsDetail(item));
+                row.setAttribute('role', 'button');
+                row.tabIndex = 0;
+                container.appendChild(row);
+            });
+        };
+
+        renderSideList(announcementEl, announcements, 'Belum ada pengumuman.');
+        renderSideList(activityEl, activities, 'Belum ada kegiatan.');
+    };
+
+    const resetNewsForm = () => {
+        formNewsItem?.reset();
+        if (newsEditIdInput) newsEditIdInput.value = '';
+        if (newsCategoryInput) newsCategoryInput.value = 'headline';
+        if (newsDateInput) newsDateInput.value = new Date().toISOString().slice(0, 10);
+        if (newsFormTitle) newsFormTitle.textContent = '➕ Tambah Kabar Baru';
+        btnCancelNewsEdit?.classList.add('hidden');
+        newsPreviewWrap?.classList.add('hidden');
+        if (newsPreviewImg) newsPreviewImg.src = '';
+        const titleCounter = document.getElementById('news-title-counter');
+        const contentCounter = document.getElementById('news-content-counter');
+        if (titleCounter) titleCounter.textContent = '(0 / 140 karakter)';
+        if (contentCounter) contentCounter.textContent = '(0 / 4000 karakter)';
+    };
+
+    const populateNewsEditForm = (item) => {
+        if (!item) return;
+        if (newsEditIdInput) newsEditIdInput.value = item.id;
+        if (newsCategoryInput) newsCategoryInput.value = item.category;
+        if (newsDateInput) newsDateInput.value = item.date || '';
+        if (newsTitleInput) newsTitleInput.value = item.title || '';
+        if (newsContentInput) newsContentInput.value = item.content || '';
+        if (newsImageInput) newsImageInput.value = '';
+        if (newsFormTitle) newsFormTitle.textContent = `✏️ Edit: ${item.title}`;
+        btnCancelNewsEdit?.classList.remove('hidden');
+        if (newsPreviewImg && newsPreviewWrap && item.image_url) {
+            newsPreviewImg.src = item.image_url;
+            newsPreviewWrap.classList.remove('hidden');
+        }
+        const titleCounter = document.getElementById('news-title-counter');
+        const contentCounter = document.getElementById('news-content-counter');
+        if (titleCounter) titleCounter.textContent = `(${(item.title || '').length} / 140 karakter)`;
+        if (contentCounter) contentCounter.textContent = `(${(item.content || '').length} / 4000 karakter)`;
+    };
+
+    const renderNewsAdminList = () => {
+        if (!newsAdminList) return;
+        newsAdminList.innerHTML = '';
+        const sorted = [...newsItems].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        sorted.forEach((item) => {
+            const row = document.createElement('div');
+            row.className = 'hero-admin-item';
+            row.innerHTML = `
+                <img class="hero-admin-thumb" src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" onerror="this.src='/static/assets/hero/slide-1.jpg?v=20261210'">
+                <div class="hero-admin-meta">
+                    <span style="font-size:0.74rem; font-weight:700; color:#00539C; text-transform:uppercase;">${escapeHtml(newsCategoryLabel(item.category))} • ${escapeHtml(formatNewsDate(item.date))}</span>
+                    <h5>${escapeHtml(item.title)}</h5>
+                    <p>${escapeHtml(item.content || '').slice(0, 120)}${(item.content || '').length > 120 ? '...' : ''}</p>
+                </div>
+                <div class="hero-admin-actions">
+                    <button type="button" class="btn btn-blue" data-action="edit">✏️ Edit</button>
+                    <button type="button" class="btn btn-yellow" data-action="delete">🗑️</button>
+                </div>
+            `;
+            row.querySelector('[data-action="edit"]')?.addEventListener('click', () => populateNewsEditForm(item));
+            row.querySelector('[data-action="delete"]')?.addEventListener('click', async () => {
+                if (!db || currentRole !== 'admin') return;
+                if (!confirm('Hapus kabar ini?')) return;
+                try {
+                    await deleteStorageAssetIfAny(item.storagePath);
+                    await deleteDoc(doc(db, 'news', item.id));
+                    if (newsEditIdInput?.value === item.id) resetNewsForm();
+                } catch (err) {
+                    alert('Gagal menghapus kabar: ' + err.message);
+                }
+            });
+            newsAdminList.appendChild(row);
+        });
+    };
+
+    window.openNewsManagerModal = () => {
+        if (currentRole !== 'admin') return window.showAdminLogin();
+        resetNewsForm();
+        renderNewsAdminList();
+        newsManagerModal?.classList.remove('hidden');
+    };
+
+    document.getElementById('btn-manage-news')?.addEventListener('click', () => window.openNewsManagerModal());
+    document.getElementById('btn-close-news-modal')?.addEventListener('click', () => newsManagerModal?.classList.add('hidden'));
+    document.getElementById('btn-new-news-item')?.addEventListener('click', () => {
+        resetNewsForm();
+        newsCategoryInput?.focus();
+    });
+    btnCancelNewsEdit?.addEventListener('click', resetNewsForm);
+
+    newsImageInput?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file && newsPreviewImg && newsPreviewWrap) {
+            newsPreviewImg.src = URL.createObjectURL(file);
+            newsPreviewWrap.classList.remove('hidden');
+        }
+    });
+
+    newsTitleInput?.addEventListener('input', () => {
+        const counter = document.getElementById('news-title-counter');
+        if (counter) counter.textContent = `(${newsTitleInput.value.length} / 140 karakter)`;
+    });
+    newsContentInput?.addEventListener('input', () => {
+        const counter = document.getElementById('news-content-counter');
+        if (counter) counter.textContent = `(${newsContentInput.value.length} / 4000 karakter)`;
+    });
+
+    formNewsItem?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!db || currentRole !== 'admin') return;
+        const editId = newsEditIdInput?.value || '';
+        const category = newsCategoryInput?.value || 'headline';
+        const date = newsDateInput?.value || '';
+        const title = (newsTitleInput?.value || '').trim();
+        const content = (newsContentInput?.value || '').trim();
+        const file = newsImageInput?.files?.[0];
+        const existing = newsItems.find((item) => item.id === editId);
+
+        if (!date || !title || !content) {
+            alert('Kategori, tanggal, judul, dan isi wajib diisi!');
+            return;
+        }
+        if (!editId && !file) {
+            alert('Upload gambar utama wajib untuk kabar baru.');
+            return;
+        }
+
+        if (btnSaveNewsItem) {
+            btnSaveNewsItem.disabled = true;
+            btnSaveNewsItem.textContent = '⏳ Menyimpan...';
+        }
+        try {
+            let image_url = existing?.image_url || '/static/assets/hero/slide-1.jpg?v=20261210';
+            let storagePath = existing?.storagePath || '';
+            if (file) {
+                const uploaded = await uploadHeroAsset(file);
+                image_url = uploaded.url;
+                storagePath = uploaded.storagePath;
+            }
+            const payload = { category, date, title, content, image_url, storagePath, updatedAt: Date.now() };
+            if (editId) {
+                await updateDoc(doc(db, 'news', editId), payload);
+                if (file) await deleteStorageAssetIfAny(existing?.storagePath);
+            } else {
+                await addDoc(collection(db, 'news'), { ...payload, createdAt: Date.now() });
+            }
+            resetNewsForm();
+        } catch (err) {
+            alert('Gagal menyimpan kabar: ' + err.message);
+        } finally {
+            if (btnSaveNewsItem) {
+                btnSaveNewsItem.disabled = false;
+                btnSaveNewsItem.textContent = '💾 Simpan Kabar';
+            }
+        }
+    });
+
     document.getElementById('hero-prev-btn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         goToHeroSlide(currentHeroIndex - 1);
@@ -1675,10 +3155,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    document.getElementById('btn-open-admin-users')?.addEventListener('click', () => {
+    document.getElementById('btn-super-admin-users')?.addEventListener('click', () => {
         if (currentRole !== 'admin') return window.showAdminLogin();
         renderAdminUsersList();
         adminUsersModal?.classList.remove('hidden');
+        superAdminDrawer?.classList.remove('open');
+        superAdminOverlay?.classList.add('hidden');
     });
     document.getElementById('btn-close-admin-users')?.addEventListener('click', () => adminUsersModal?.classList.add('hidden'));
 
@@ -1764,6 +3246,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 DEFAULT_TEMPLATES.forEach((t) => {
                     const { id, ...payload } = t;
                     b.set(doc(collection(db, 'templates')), { ...payload, createdAt: Date.now() });
+                });
+                await b.commit();
+            }
+
+            const newsSnap = await getDocs(collection(db, 'news'));
+            if (newsSnap.empty) {
+                const b = writeBatch(db);
+                DEFAULT_NEWS.forEach((item) => {
+                    const { id, ...payload } = item;
+                    b.set(doc(collection(db, 'news')), { ...payload, createdAt: Date.now() });
                 });
                 await b.commit();
             }
@@ -2068,6 +3560,18 @@ document.addEventListener('DOMContentLoaded', () => {
             renderHeroAdminList();
         });
 
+        onSnapshot(collection(db, 'news'), (snap) => {
+            newsItems = snap.empty
+                ? [...DEFAULT_NEWS]
+                : snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderNewsSection();
+            renderNewsAdminList();
+        }, () => {
+            newsItems = [...DEFAULT_NEWS];
+            renderNewsSection();
+            renderNewsAdminList();
+        });
+
         onSnapshot(collection(db, 'templates'), (snap) => {
             const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
             rows.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
@@ -2083,6 +3587,19 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             renderContacts();
             renderPendingTable();
+        });
+
+        onSnapshot(doc(db, 'settings', 'profile_divisions'), (snap) => {
+            profileImages = snap.exists() && snap.data().items ? snap.data().items : {};
+            applyProfileImages();
+        });
+
+        onSnapshot(doc(db, 'settings', 'archive'), (snap) => {
+            archiveItems = snap.exists() && Array.isArray(snap.data().items)
+                ? snap.data().items
+                : JSON.parse(JSON.stringify(DEFAULT_ARCHIVE_ITEMS));
+            renderArchiveYears();
+            renderArchiveDetail();
         });
 
         onSnapshot(doc(db, 'settings', 'general'), (snap) => {
@@ -2106,10 +3623,44 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderYearDetail();
             }
         });
+
+        onSnapshot(collection(db, 'visitor_stats'), (snap) => {
+            visitorStatsData = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderVisitorStats();
+        }, (err) => {
+            console.error('Gagal memuat statistik pengunjung:', err);
+        });
+
+        onSnapshot(collection(db, 'visitor_hourly'), (snap) => {
+            visitorHourlyData = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderVisitorStats();
+        }, (err) => {
+            console.error('Gagal memuat statistik kunjungan per jam:', err);
+        });
+
+        onSnapshot(doc(db, 'homepage_engagement', 'homepage'), (snap) => {
+            homepageEngagement = snap.exists()
+                ? { likeCount: Number(snap.data().likeCount || 0) }
+                : { likeCount: 0 };
+            renderHomepageEngagement();
+        }, (err) => {
+            console.error('Gagal memuat jumlah suka:', err);
+        });
+
+        onSnapshot(collection(db, 'suggestions'), (snap) => {
+            suggestionsData = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderSuggestions();
+            if (suggestionAdminModal && !suggestionAdminModal.classList.contains('hidden')) {
+                renderSuggestionAdminList();
+            }
+        }, (err) => {
+            console.error('Gagal memuat saran pengunjung:', err);
+        });
     };
 
     if (IS_FIREBASE_CONFIGURED) {
         startFirestoreListeners();
+        trackHomepageVisit();
 
         let adminListUnsub = null;
         onAuthStateChanged(auth, async (user) => {
@@ -2164,11 +3715,16 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         // Fallback demo preview when firebaseConfig hasn't been filled yet
         heroSlides = [...DEFAULT_HERO_SLIDES];
+        newsItems = [...DEFAULT_NEWS];
         templateData = [...DEFAULT_TEMPLATES];
         contactsData = [...DEFAULT_CONTACTS];
         renderHeroCarousel();
+        renderNewsSection();
         renderTemplates();
         renderContacts();
+        renderVisitorStats();
+        renderHomepageEngagement();
+        renderSuggestions();
         fetch('/data/initial-letters-180.json')
             .then((r) => (r.ok ? r.json() : []))
             .then((rows) => {

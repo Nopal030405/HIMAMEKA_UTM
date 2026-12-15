@@ -62,6 +62,71 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Visitor statistics: public can read and increment only one daily counter.
+    match /visitor_stats/{dayId} {
+      allow read: if true;
+      allow create: if request.resource.data.date == dayId
+        && request.resource.data.count is int
+        && request.resource.data.count == 1
+        && request.resource.data.updatedAt is int;
+      allow update: if request.resource.data.date == resource.data.date
+        && request.resource.data.count is int
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.updatedAt is int;
+      allow delete: if isAdmin();
+    }
+
+    // Hourly visitor statistics: public can read and increment one hourly counter.
+    match /visitor_hourly/{hourId} {
+      allow read: if true;
+      allow create: if request.resource.data.date is string
+        && request.resource.data.hour is int
+        && request.resource.data.hour >= 0
+        && request.resource.data.hour <= 23
+        && request.resource.data.count is int
+        && request.resource.data.count == 1
+        && request.resource.data.updatedAt is int;
+      allow update: if request.resource.data.date == resource.data.date
+        && request.resource.data.hour == resource.data.hour
+        && request.resource.data.count is int
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.updatedAt is int;
+      allow delete: if isAdmin();
+    }
+
+    // Homepage like count: public can only increment or decrement by one.
+    match /homepage_engagement/{engagementId} {
+      allow read: if true;
+      allow create: if engagementId == 'homepage'
+        && request.resource.data.likeCount is int
+        && request.resource.data.likeCount >= 0
+        && request.resource.data.likeCount <= 1
+        && request.resource.data.updatedAt is int;
+      allow update: if engagementId == 'homepage'
+        && request.resource.data.likeCount is int
+        && request.resource.data.likeCount >= 0
+        && request.resource.data.updatedAt is int
+        && (
+          request.resource.data.likeCount == resource.data.likeCount + 1
+          || request.resource.data.likeCount == resource.data.likeCount - 1
+        );
+      allow delete: if isAdmin();
+    }
+
+    // Suggestions: public can submit validated reviews; only Admin can edit/delete.
+    match /suggestions/{suggestionId} {
+      allow read: if true;
+      allow create: if request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 50
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 5
+        && request.resource.data.message.size() <= 400
+        && request.resource.data.createdAt is int
+        && request.resource.data.status == 'published';
+      allow update, delete: if isAdmin();
+    }
+
     // Surat Masuk: Viewer can read and submit ONLY pending; Admin can approve/reject/delete.
     match /incoming_letters/{docId} {
       allow read: if true;
